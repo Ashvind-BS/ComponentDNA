@@ -1,0 +1,3239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ComponentDNA — Testing &amp; History Website</title>
+  <!-- Optional Inter font with clean system fallback so layout never breaks offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- =========================================================================
+       COMPLETE EMBEDDED CSS STYLESHEET (Zero external CSS framework required)
+       Adapts cleanly to dark & light modes, desktop, tablet, mobile, and print
+       ========================================================================= -->
+  <style id="componentdna-website-css">
+    /* 1. Design Tokens — Dark Theme (Default) & Light Theme */
+    :root,
+    [data-theme="dark"] {
+      --bg: #0b1016;
+      --bg-pattern: rgba(148, 163, 184, 0.06);
+      --surface: #121923;
+      --surface-2: #182230;
+      --surface-3: #202d3f;
+      --border: #263447;
+      --border-strong: #374a63;
+
+      --text: #eaf0f6;
+      --text-dim: #a5b4c7;
+      --text-muted: #728399;
+
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --primary-soft: rgba(56, 189, 248, 0.14);
+      --primary-line: rgba(56, 189, 248, 0.42);
+      --primary-ink: #07131d;
+
+      --res: #84cc16;
+      --res-soft: rgba(132, 204, 22, 0.14);
+      --res-line: rgba(132, 204, 22, 0.44);
+
+      --dio: #f59e0b;
+      --dio-soft: rgba(245, 158, 11, 0.14);
+      --dio-line: rgba(245, 158, 11, 0.44);
+
+      --cap: #38bdf8;
+      --cap-soft: rgba(56, 189, 248, 0.14);
+      --cap-line: rgba(56, 189, 248, 0.44);
+
+      --pass: #22c55e;
+      --pass-soft: rgba(34, 197, 94, 0.15);
+      --pass-line: rgba(34, 197, 94, 0.46);
+      --pass-text: #86efac;
+
+      --review: #f59e0b;
+      --review-soft: rgba(245, 158, 11, 0.15);
+      --review-line: rgba(245, 158, 11, 0.46);
+      --review-text: #fcd34d;
+
+      --reject: #ef4444;
+      --reject-soft: rgba(239, 68, 68, 0.15);
+      --reject-line: rgba(239, 68, 68, 0.46);
+      --reject-text: #fca5a5;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --header-bg: rgba(11, 16, 22, 0.9);
+      --code-bg: #070b10;
+      --code-ink: #86efac;
+      --ruler-bg: #0c121a;
+      --ruler-needle: #ffffff;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-pattern: rgba(15, 23, 42, 0.045);
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #edf2f7;
+      --border: #dce4ef;
+      --border-strong: #c2cfe0;
+
+      --text: #0f172a;
+      --text-dim: #475569;
+      --text-muted: #64748b;
+
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-soft: rgba(2, 132, 199, 0.1);
+      --primary-line: rgba(2, 132, 199, 0.35);
+      --primary-ink: #ffffff;
+
+      --res: #4d7c0f;
+      --res-soft: rgba(101, 163, 13, 0.11);
+      --res-line: rgba(101, 163, 13, 0.38);
+
+      --dio: #b45309;
+      --dio-soft: rgba(217, 119, 6, 0.11);
+      --dio-line: rgba(217, 119, 6, 0.38);
+
+      --cap: #0369a1;
+      --cap-soft: rgba(2, 132, 199, 0.1);
+      --cap-line: rgba(2, 132, 199, 0.36);
+
+      --pass: #15803d;
+      --pass-soft: rgba(22, 163, 74, 0.11);
+      --pass-line: rgba(22, 163, 74, 0.36);
+      --pass-text: #166534;
+
+      --review: #b45309;
+      --review-soft: rgba(217, 119, 6, 0.12);
+      --review-line: rgba(217, 119, 6, 0.38);
+      --review-text: #92400e;
+
+      --reject: #b91c1c;
+      --reject-soft: rgba(220, 38, 38, 0.11);
+      --reject-line: rgba(220, 38, 38, 0.36);
+      --reject-text: #991b1b;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.08);
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --code-bg: #0f172a;
+      --code-ink: #86efac;
+      --ruler-bg: #e2e8f0;
+      --ruler-needle: #0f172a;
+    }
+
+    /* 2. Reset & Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-pattern) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    a { color: var(--primary); text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    .mono { font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace; }
+    .hidden { display: none !important; }
+    .muted { color: var(--text-muted); }
+    .dim { color: var(--text-dim); }
+
+    /* 3. Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    main.container {
+      padding-top: 22px;
+      padding-bottom: 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* 4. Sticky Top Navigation Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .header-nav a {
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-dim);
+      transition: background 0.14s, color 0.14s;
+    }
+    .header-nav a:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 240px;
+    }
+    .lookup-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 2px 4px 2px 10px;
+      flex: 1;
+      max-width: 270px;
+      min-width: 170px;
+    }
+    .lookup-bar input {
+      border: 0;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 12.5px;
+      padding: 5px 0;
+    }
+
+    /* 5. Buttons, Badges, Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      min-height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.13s, border-color 0.13s, transform 0.08s;
+    }
+    .btn:hover { background: var(--surface-3); }
+    .btn:active { transform: translateY(1px); }
+    .btn-sm { padding: 6px 11px; min-height: 32px; font-size: 12px; border-radius: 7px; }
+    .btn-xs { padding: 4px 8px; min-height: 28px; font-size: 11.5px; border-radius: 6px; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-dim);
+    }
+    .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+    .btn-danger {
+      background: var(--reject-soft);
+      border-color: var(--reject-line);
+      color: var(--reject-text);
+    }
+    .btn-danger:hover { filter: brightness(1.08); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-3);
+      color: var(--text-dim);
+      font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge-pass { background: var(--pass-soft); border-color: var(--pass-line); color: var(--pass-text); }
+    .badge-review { background: var(--review-soft); border-color: var(--review-line); color: var(--review-text); }
+    .badge-reject { background: var(--reject-soft); border-color: var(--reject-line); color: var(--reject-text); }
+    .badge-res { background: var(--res-soft); border-color: var(--res-line); color: var(--res); }
+    .badge-dio { background: var(--dio-soft); border-color: var(--dio-line); color: var(--dio); }
+    .badge-cap { background: var(--cap-soft); border-color: var(--cap-line); color: var(--cap); }
+
+    .esp-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .esp-dot.connected {
+      background: var(--pass);
+      box-shadow: 0 0 0 3px var(--pass-soft);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-dim);
+      letter-spacing: 0.01em;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 8px 11px;
+      min-height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.14s, box-shadow 0.14s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .input:disabled, .select:disabled { opacity: 0.5; cursor: not-allowed; }
+    .input-sm { min-height: 32px; padding: 5px 9px; font-size: 12.5px; }
+    .input-group {
+      display: flex;
+      gap: 6px;
+    }
+    .input-group .input { flex: 1; min-width: 0; }
+    .input-group .select { width: 88px; flex-shrink: 0; }
+
+    /* 6. Cards & Section Headers */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .card-soft {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .card-body { padding: 18px; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* 7. Grids */
+    .form-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .form-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+    /* 8. Hero & Device Selector Cards */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-title {
+      font-size: clamp(22px, 3vw, 29px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .hero-desc {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--text-dim);
+      max-width: 720px;
+    }
+    .device-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .device-pick {
+      position: relative;
+      text-align: left;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s, box-shadow 0.15s;
+    }
+    .device-pick:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .device-pick.active[data-device="Resistor"] {
+      border-color: var(--res);
+      background: var(--res-soft);
+    }
+    .device-pick.active[data-device="Diode"] {
+      border-color: var(--dio);
+      background: var(--dio-soft);
+    }
+    .device-pick.active[data-device="Capacitor"] {
+      border-color: var(--cap);
+      background: var(--cap-soft);
+    }
+    .device-pick-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .device-icon-wrap {
+      width: 44px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+    }
+    .device-pick h3 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .device-pick p {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.45;
+    }
+    .device-pick-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* 9. KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card.k-primary { border-top-color: var(--primary); }
+    .kpi-card.k-pass { border-top-color: var(--pass); }
+    .kpi-card.k-review { border-top-color: var(--review); }
+    .kpi-card.k-reject { border-top-color: var(--reject); }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .kpi-sub { font-size: 11.5px; color: var(--text-muted); }
+
+    /* 10. Bench Test Workspace */
+    .serial-log {
+      margin: 0;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      max-height: 140px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .bench-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .seg-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .seg-tab {
+      padding: 6px 14px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+    .seg-tab:hover { color: var(--text); }
+    .seg-tab.active[data-device="Resistor"] { background: var(--res-soft); color: var(--res); }
+    .seg-tab.active[data-device="Diode"] { background: var(--dio-soft); color: var(--dio); }
+    .seg-tab.active[data-device="Capacitor"] { background: var(--cap-soft); color: var(--cap); }
+
+    .id-mode-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .id-mode-radios {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .radio-pill input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-dim);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.12s, color 0.12s, background 0.12s;
+    }
+    .chip:hover { color: var(--text); border-color: var(--primary); }
+    .chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-line);
+      color: var(--primary);
+    }
+
+    .verdict-banner {
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .verdict-banner.v-pass { background: var(--pass-soft); border-color: var(--pass-line); }
+    .verdict-banner.v-review { background: var(--review-soft); border-color: var(--review-line); }
+    .verdict-banner.v-reject { background: var(--reject-soft); border-color: var(--reject-line); }
+
+    /* 11. Tolerance / ESR / Vf Rulers */
+    .ruler-block { display: flex; flex-direction: column; gap: 5px; }
+    .ruler-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+    .ruler-track {
+      position: relative;
+      height: 20px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid var(--border-strong);
+      background: var(--ruler-bg);
+    }
+    .rseg-reject {
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(239, 68, 68, 0.36),
+        rgba(239, 68, 68, 0.36) 5px,
+        rgba(239, 68, 68, 0.14) 5px,
+        rgba(239, 68, 68, 0.14) 10px
+      );
+    }
+    .rseg-review { background: rgba(245, 158, 11, 0.38); }
+    .rseg-pass { background: rgba(34, 197, 94, 0.42); }
+    .ruler-needle {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 3px;
+      background: var(--ruler-needle);
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.55);
+      transform: translateX(-50%);
+      transition: left 0.2s ease;
+    }
+    .ruler-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* 12. Tables & Signature Highlighting */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 12.5px;
+    }
+    table.data-table th {
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    table.data-table tbody tr { transition: background 0.1s; }
+    table.data-table tbody tr:hover td { background: var(--surface-2); }
+    table.data-table tbody tr.row-selected td { background: var(--primary-soft); }
+    table.data-table tbody tr.row-clickable { cursor: pointer; }
+    table.data-table tbody tr.sig-match-reject td { background: var(--reject-soft); }
+    table.data-table tbody tr.sig-match-review td { background: var(--review-soft); }
+
+    /* 13. History + Auto-Detail Split */
+    .history-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .history-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .detail-panel {
+      border: 2px solid var(--primary-line);
+      box-shadow: var(--shadow-md);
+    }
+    .metric-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
+    }
+    .metric-tile .m-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .metric-tile .m-val {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 3px;
+      color: var(--text);
+    }
+    .metric-tile .m-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .det-lower-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .run-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .run-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+    }
+    .run-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 14. ESR Validation Lab */
+    .exp-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .exp-meter {
+      height: 12px;
+      background: var(--surface-3);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .exp-meter span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* 15. Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 16. Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 10, 18, 0.72);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 580px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .modal-body {
+      padding: 16px 18px;
+      font-size: 13px;
+      color: var(--text-dim);
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .toast-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 350px;
+    }
+    .toast {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--primary);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+    }
+    .toast.success { border-left-color: var(--pass); }
+    .toast.warn { border-left-color: var(--review); }
+    .toast.error { border-left-color: var(--reject); }
+
+    /* 17. Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .bench-grid, .det-lower-grid { grid-template-columns: 1fr; }
+      .header-nav { display: none; }
+    }
+    @media (max-width: 820px) {
+      .device-grid, .guide-grid, .exp-cards { grid-template-columns: 1fr; }
+      .form-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .header-actions { width: 100%; justify-content: flex-start; }
+      .lookup-bar { max-width: none; }
+    }
+    @media (max-width: 560px) {
+      .container { padding: 0 12px; }
+      .hero-card, .card-body { padding: 14px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-2, .form-3 { grid-template-columns: 1fr; }
+      .toast-stack { left: 12px; right: 12px; max-width: none; bottom: 12px; }
+    }
+
+    /* 18. Print Report Layout */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .site-header, .no-print, .hero-card, .kpi-grid, #section-bench, #section-guide, #section-esr, #history-table-card, .site-footer, .toast-stack, .modal-backdrop {
+        display: none !important;
+      }
+      main.container { max-width: none; padding: 0; }
+      #detail-card {
+        display: block !important;
+        border: 2px solid #000 !important;
+        box-shadow: none !important;
+      }
+      .card-header, .metric-tile, .run-item, .card-soft {
+        background: #f8fafc !important;
+        color: #000 !important;
+        border-color: #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================================
+       STICKY HEADER
+       ========================================================================= -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M2 12h4l2.5-6 4 12 3-6H22" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="19" cy="6" r="2.2" fill="var(--res)" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ComponentDNA</div>
+          <div class="brand-sub">CX01 · Ohm Revive · Bench Tester</div>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Section links">
+        <a href="#section-choose">Devices</a>
+        <a href="#section-bench">Test Bench</a>
+        <a href="#section-history">Old Data &amp; Health</a>
+        <a href="#section-guide">Rules &amp; Uses</a>
+        <a href="#section-esr">ESR Lab</a>
+      </nav>
+
+      <div class="header-actions">
+        <form id="lookup-form" class="lookup-bar" role="search">
+          <input id="lookup-input" class="mono" type="text" placeholder="Lookup ID (e.g. RES-0001)" aria-label="Lookup stored component ID" />
+          <button type="submit" class="btn btn-xs btn-primary">Find</button>
+        </form>
+        <button id="theme-toggle-btn" type="button" class="btn btn-sm btn-ghost" title="Toggle light/dark mode">Light / Dark</button>
+        <button id="esp-connect-btn" type="button" class="btn btn-sm">
+          <span id="esp-dot" class="esp-dot"></span>
+          <span id="esp-btn-text">Connect ESP32</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =======================================================================
+         SECTION 1: CHOOSE THE DEVICE (RESISTOR · DIODE · CAPACITOR)
+         ======================================================================= -->
+    <section id="section-choose" class="hero-card">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title">Test Electronic Components. Track Unique IDs &amp; Health History.</h1>
+          <p class="hero-desc">
+            Select <strong>Resistor</strong>, <strong>Diode</strong>, or <strong>Capacitor</strong> below, acquire readings from your ESP32 hardware (or enter manually), assign an automatic Unique ID, and instantly inspect old data, health verdicts, and recommended circuit uses.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="#section-bench" class="btn btn-primary">Go to Test Bench</a>
+          <a href="#section-history" class="btn">View Old Data</a>
+        </div>
+      </div>
+
+      <div class="device-grid">
+        <button type="button" class="device-pick active" data-device="Resistor" data-jump="bench">
+          <div class="device-pick-top">
+            <div class="device-icon-wrap">
+              <svg width="28" height="20" viewBox="0 0 28 20" fill="none">
+                <path d="M1 10h5l2-5 3 10 3-10 3 10 3-10 2 5h5" stroke="var(--res)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <span id="pick-count-Resistor" class="badge badge-res">0 stored</span>
+          </div>
+          <div>
+            <h3 style="color:var(--res);">Resistor</h3>
+            <p>Measure resistance (Ω / kΩ / MΩ), compare drift (ΔR%) against tolerance band, and catch open or thermal-drifted parts.</p>
+          </div>
+          <div class="device-pick-foot mono">
+            <span>Prefix: RES-XXXX</span>
+            <span>Test now →</span>
+          </div>
+        </button>
+
+        <button type="button" class="device-pick" data-device="Diode" data-jump="bench">
+          <div class="device-pick-top">
+            <div class="device-icon-wrap">
+              <svg width="28" height="20" viewBox="0 0 28 20" fill="none">
+                <path d="M1 10h8M19 10h8" stroke="var(--dio)" stroke-width="2.1" stroke-linecap="round" />
+                <path d="M9 4l10 6-10 6V4z" fill="var(--dio-soft)" stroke="var(--dio)" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M19 4v12" stroke="var(--dio)" stroke-width="2.3" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span id="pick-count-Diode" class="badge badge-dio">0 stored</span>
+          </div>
+          <div>
+            <h3 style="color:var(--dio);">Diode</h3>
+            <p>Screen forward voltage (Vf) across Silicon, Schottky, Germanium &amp; LED families plus reverse-bias blocking health.</p>
+          </div>
+          <div class="device-pick-foot mono">
+            <span>Prefix: DIO-XXXX</span>
+            <span>Test now →</span>
+          </div>
+        </button>
+
+        <button type="button" class="device-pick" data-device="Capacitor" data-jump="bench">
+          <div class="device-pick-top">
+            <div class="device-icon-wrap">
+              <svg width="28" height="20" viewBox="0 0 28 20" fill="none">
+                <path d="M1 10h10M17 10h10" stroke="var(--cap)" stroke-width="2.1" stroke-linecap="round" />
+                <path d="M11 2.5v15M17 2.5v15" stroke="var(--cap)" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span id="pick-count-Capacitor" class="badge badge-cap">0 stored</span>
+          </div>
+          <div>
+            <h3 style="color:var(--cap);">Capacitor</h3>
+            <p>Combine ESP32 capacitance (µF) with lab LCR ESR (Ω) to uncover dried-out or high-ripple-loss capacitors.</p>
+          </div>
+          <div class="device-pick-foot mono">
+            <span>Prefix: CAP-XXXX</span>
+            <span>Test now →</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- KPI SUMMARY STRIP -->
+    <section class="kpi-grid" aria-label="Stored Inventory Metrics">
+      <div class="kpi-card k-primary">
+        <div class="kpi-label">Unique Devices</div>
+        <div id="kpi-total" class="kpi-val mono">0</div>
+        <div class="kpi-sub">Saved in website</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Test Runs</div>
+        <div id="kpi-runs" class="kpi-val mono">0</div>
+        <div class="kpi-sub">Incl. retests</div>
+      </div>
+      <div class="kpi-card k-pass">
+        <div class="kpi-label">Reuse Candidate</div>
+        <div id="kpi-pass" class="kpi-val mono" style="color:var(--pass);">0</div>
+        <div id="kpi-rate" class="kpi-sub">0% pass rate</div>
+      </div>
+      <div class="kpi-card k-review">
+        <div class="kpi-label">Review / Retest</div>
+        <div id="kpi-review" class="kpi-val mono" style="color:var(--review);">0</div>
+        <div class="kpi-sub">Marginal or untested</div>
+      </div>
+      <div class="kpi-card k-reject">
+        <div class="kpi-label">Reject</div>
+        <div id="kpi-reject" class="kpi-val mono" style="color:var(--reject);">0</div>
+        <div class="kpi-sub">Fault / out of spec</div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 2: TEST BENCH (ESP32 HARDWARE + UNIQUE ID + LIVE HEALTH)
+         ======================================================================= -->
+    <section id="section-bench">
+      <div class="section-head">
+        <div>
+          <h2>Component Test Bench</h2>
+          <p>Capture readings from ESP32 hardware over USB Serial or enter them manually to log a Unique ID.</p>
+        </div>
+        <div class="seg-tabs" role="tablist" aria-label="Active device type">
+          <button type="button" class="seg-tab active" data-device="Resistor">Resistor</button>
+          <button type="button" class="seg-tab" data-device="Diode">Diode</button>
+          <button type="button" class="seg-tab" data-device="Capacitor">Capacitor</button>
+        </div>
+      </div>
+
+      <!-- ESP32 Hardware Serial Bridge Card -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">ESP32 + ADS1115 Hardware Acquisition Bridge</div>
+            <div class="card-sub">Connect over USB Serial (115200 baud, Chrome/Edge) or inject a test packet while hardware is finishing</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span id="bench-mode-badge" class="badge">Manual Entry</span>
+            <button id="btn-arduino-modal" type="button" class="btn btn-xs btn-ghost">ESP32 Code</button>
+            <button id="btn-toggle-serial" type="button" class="btn btn-xs">Serial Monitor</button>
+          </div>
+        </div>
+        <div id="serial-panel" class="card-body hidden" style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="sim-packet-input" class="input input-sm mono" style="flex:1;min-width:220px;" value='{"type":"Resistor","R":998.6}' aria-label="Test serial packet" />
+            <button id="btn-inject-packet" type="button" class="btn btn-sm btn-primary">Inject Packet</button>
+            <button id="btn-clear-serial" type="button" class="btn btn-sm btn-ghost">Clear</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--text-dim);">
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+              <input id="serial-auto-save" type="checkbox" style="width:15px;height:15px;accent-color:var(--primary);" />
+              Auto-save incoming hardware readings with a Unique ID
+            </label>
+            <span class="mono" style="font-size:11px;color:var(--text-muted);">Accepts JSON, CSV (R/VF/C), or OLED format (R: 998.6 Ω)</span>
+          </div>
+          <pre id="serial-log" class="serial-log">Ready. Connect ESP32 via USB or inject a JSON/CSV line (e.g. {"type":"Capacitor","C":994.2} or VF,0.68).</pre>
+        </div>
+      </div>
+
+      <!-- Form | Live Health Preview -->
+      <div class="bench-grid">
+        <!-- LEFT: TEST ENTRY FORM -->
+        <form id="bench-form" class="card">
+          <div class="card-header">
+            <div>
+              <div id="bench-form-title" class="card-title">Resistor Measurement Entry</div>
+              <div class="card-sub">Every saved test stores full readings, health verdict, and timestamp</div>
+            </div>
+            <span id="next-id-pill" class="badge badge-res">ID: RES-0004</span>
+          </div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+            <!-- Unique ID Mode -->
+            <div class="id-mode-box">
+              <div class="id-mode-radios">
+                <label class="radio-pill">
+                  <input type="radio" name="id-mode" value="new" checked />
+                  Assign New Unique ID (<span id="id-mode-preview" class="mono">RES-0004</span>)
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="id-mode" value="retest" />
+                  Retest Existing ID
+                </label>
+              </div>
+              <div id="retest-select-wrap" class="field hidden">
+                <label for="retest-id-select">Select Stored ID to Append New Measurement</label>
+                <select id="retest-id-select" class="select mono"></select>
+              </div>
+            </div>
+
+            <!-- Metadata -->
+            <div class="form-2">
+              <div class="field">
+                <label for="in-label">Part Label / Marking</label>
+                <input id="in-label" class="input" type="text" placeholder="e.g. 1 kΩ ±1% Metal Film" />
+              </div>
+              <div class="field">
+                <label for="in-source">Recovered From (Board / Bin)</label>
+                <input id="in-source" class="input" type="text" placeholder="e.g. ATX Power Supply Board" />
+              </div>
+            </div>
+
+            <!-- RESISTOR INPUTS -->
+            <div id="fields-Resistor" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="form-3">
+                <div class="field">
+                  <label for="res-meas">Measured R</label>
+                  <div class="input-group">
+                    <input id="res-meas" class="input mono" type="number" step="any" placeholder="998.6" />
+                    <select id="res-meas-unit" class="select mono" aria-label="Measured resistance unit">
+                      <option value="1">Ω</option>
+                      <option value="1000">kΩ</option>
+                      <option value="1000000">MΩ</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="res-nom">Nominal R</label>
+                  <div class="input-group">
+                    <input id="res-nom" class="input mono" type="number" step="any" value="1000" />
+                    <select id="res-nom-unit" class="select mono" aria-label="Nominal resistance unit">
+                      <option value="1">Ω</option>
+                      <option value="1000">kΩ</option>
+                      <option value="1000000">MΩ</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="res-tol">Tolerance (± %)</label>
+                  <input id="res-tol" class="input mono" type="number" step="any" value="5" />
+                </div>
+              </div>
+              <div class="chip-row">
+                <span class="muted" style="font-size:11.5px;font-weight:600;">Tol%:</span>
+                <button type="button" class="chip" data-res-tol="1">±1%</button>
+                <button type="button" class="chip active" data-res-tol="5">±5%</button>
+                <button type="button" class="chip" data-res-tol="10">±10%</button>
+                <span class="muted" style="font-size:11.5px;font-weight:600;margin-left:8px;">Demo:</span>
+                <button type="button" class="chip" data-preset="res_ok">1 kΩ OK</button>
+                <button type="button" class="chip" data-preset="res_marg">1 kΩ +6.5%</button>
+                <button type="button" class="chip" data-preset="res_drift">10 kΩ Drifted</button>
+                <button type="button" class="chip" data-preset="res_open">1 kΩ Open</button>
+              </div>
+            </div>
+
+            <!-- DIODE INPUTS -->
+            <div id="fields-Diode" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="form-2">
+                <div class="field">
+                  <label for="dio-vf">Measured Forward Voltage Vf (V)</label>
+                  <input id="dio-vf" class="input mono" type="number" step="any" placeholder="0.68" />
+                </div>
+                <div class="field">
+                  <label for="dio-family">Diode Family</label>
+                  <select id="dio-family" class="select">
+                    <option value="Silicon">Silicon (0.50–0.85 V)</option>
+                    <option value="Schottky">Schottky (0.15–0.45 V)</option>
+                    <option value="Germanium">Germanium (0.20–0.38 V)</option>
+                    <option value="LED">LED (1.60–3.40 V)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-3">
+                <div class="field">
+                  <label for="dio-min">Min Vf (V)</label>
+                  <input id="dio-min" class="input mono" type="number" step="any" value="0.50" />
+                </div>
+                <div class="field">
+                  <label for="dio-max">Max Vf (V)</label>
+                  <input id="dio-max" class="input mono" type="number" step="any" value="0.85" />
+                </div>
+                <div class="field">
+                  <label for="dio-rev">Reverse Bias Check</label>
+                  <select id="dio-rev" class="select">
+                    <option value="OK">Blocking (OL)</option>
+                    <option value="Untested">Untested</option>
+                    <option value="Leaky">Leaky / Short</option>
+                  </select>
+                </div>
+              </div>
+              <div class="chip-row">
+                <span class="muted" style="font-size:11.5px;font-weight:600;">Demo:</span>
+                <button type="button" class="chip" data-preset="dio_si">1N4007 OK</button>
+                <button type="button" class="chip" data-preset="dio_sch">SS14 Schottky</button>
+                <button type="button" class="chip" data-preset="dio_led">Green LED</button>
+                <button type="button" class="chip" data-preset="dio_short">Shorted Diode</button>
+              </div>
+            </div>
+
+            <!-- CAPACITOR INPUTS -->
+            <div id="fields-Capacitor" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="form-3">
+                <div class="field">
+                  <label for="cap-meas">Measured C (µF)</label>
+                  <input id="cap-meas" class="input mono" type="number" step="any" placeholder="998.7" />
+                </div>
+                <div class="field">
+                  <label for="cap-nom">Nominal C (µF)</label>
+                  <input id="cap-nom" class="input mono" type="number" step="any" value="1000" />
+                </div>
+                <div class="field">
+                  <label for="cap-tol">Tolerance (± %)</label>
+                  <input id="cap-tol" class="input mono" type="number" step="any" value="20" />
+                </div>
+              </div>
+              <div class="form-3">
+                <div class="field">
+                  <label for="cap-esr">Lab LCR ESR (Ω)</label>
+                  <input id="cap-esr" class="input mono" type="number" step="any" placeholder="0.062" />
+                </div>
+                <div class="field">
+                  <label for="cap-max-esr">Max ESR Limit (Ω)</label>
+                  <input id="cap-max-esr" class="input mono" type="number" step="any" value="0.20" />
+                </div>
+                <div class="field" style="justify-content:flex-end;padding-bottom:8px;">
+                  <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:12px;">
+                    <input id="cap-untested" type="checkbox" style="width:16px;height:16px;accent-color:var(--primary);" />
+                    LCR meter unavailable
+                  </label>
+                </div>
+              </div>
+              <div class="chip-row">
+                <span class="muted" style="font-size:11.5px;font-weight:600;">Demo:</span>
+                <button type="button" class="chip" data-preset="cap_ok">1000 µF OK</button>
+                <button type="button" class="chip" data-preset="cap_esr">100 µF High ESR</button>
+                <button type="button" class="chip" data-preset="cap_dry">100 µF Dried Out</button>
+              </div>
+            </div>
+
+            <!-- Operator Notes -->
+            <div class="field">
+              <label for="in-notes">Test Notes (optional)</label>
+              <input id="in-notes" class="input" type="text" placeholder="e.g. Desoldered clean, no bulging or burn marks" />
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--border);">
+              <button id="btn-clear-form" type="button" class="btn btn-ghost">Clear Form</button>
+              <button id="btn-save-test" type="submit" class="btn btn-primary">Save with Unique ID &amp; View Health</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- RIGHT: LIVE HEALTH PREVIEW -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Live Health Preview</div>
+              <div class="card-sub">Instant rule-based screening before storing</div>
+            </div>
+            <span id="live-status-badge" class="badge">WAITING</span>
+          </div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+            <div id="live-verdict-banner" class="verdict-banner">
+              <div>
+                <div id="live-verdict-title" style="font-size:16px;font-weight:800;">Enter a Reading</div>
+                <div id="live-verdict-reason" style="font-size:12.5px;color:var(--text-dim);margin-top:2px;">
+                  Measured values from ESP32 or manual input are evaluated automatically.
+                </div>
+              </div>
+              <div id="live-primary-read" class="mono" style="font-size:17px;font-weight:800;white-space:nowrap;">—</div>
+            </div>
+
+            <!-- Live Ruler(s) -->
+            <div id="live-rulers-wrap" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+            <!-- Failure Signature Checklist -->
+            <div class="table-wrap" style="border:1px solid var(--border);border-radius:8px;">
+              <table class="data-table" style="min-width:100%;font-size:12px;">
+                <thead>
+                  <tr><th style="padding:7px 10px;">Signature</th><th style="padding:7px 10px;">Rule</th><th style="padding:7px 10px;text-align:right;">Check</th></tr>
+                </thead>
+                <tbody id="live-sig-tbody"></tbody>
+              </table>
+            </div>
+
+            <!-- Recommended Use After Experiment -->
+            <div id="live-use-box" class="card-soft" style="padding:10px 12px;border-left:4px solid var(--primary);font-size:12px;">
+              <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:2px;">Recommended Device Use (After Test)</div>
+              <div id="live-use-title" style="font-weight:700;font-size:13px;color:var(--text);">General Resistor Use</div>
+              <div id="live-use-desc" style="color:var(--text-dim);margin-top:2px;">Capture a reading from ESP32 hardware or enter it above to see exact post-test circuit suitability.</div>
+            </div>
+
+            <!-- Bench Caution Note -->
+            <div id="live-bench-note" class="card-soft" style="padding:10px 12px;font-size:12px;color:var(--text-dim);">
+              <strong>Out-of-circuit testing:</strong> Desolder or lift one lead before testing to prevent parallel board paths from skewing readings.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 3: OLD DATA & HEALTH VIEWER (ALL 3 DEVICES UNIFIED)
+         ======================================================================= -->
+    <section id="section-history" style="display:flex;flex-direction:column;gap:16px;">
+      <div class="section-head">
+        <div>
+          <h2>Old Data &amp; Health History</h2>
+          <p>Click any stored Unique ID — or search it in the top bar — to automatically display all specs, health rulers, trend chart, and past runs.</p>
+        </div>
+      </div>
+
+      <!-- AUTO-DISPLAY DETAIL PANEL FOR SELECTED UNIQUE ID -->
+      <div id="detail-card" class="card detail-panel hidden">
+        <div class="card-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="det-id" class="mono" style="font-size:19px;font-weight:800;color:var(--text);">—</span>
+            <span id="det-type-badge" class="badge">—</span>
+            <span id="det-status-badge" class="badge">—</span>
+            <span id="det-label" style="font-size:13.5px;color:var(--text-dim);font-weight:600;">—</span>
+          </div>
+          <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="det-retest-btn" type="button" class="btn btn-xs btn-primary">Retest This ID</button>
+            <button id="det-print-btn" type="button" class="btn btn-xs">Print Report</button>
+            <button id="det-delete-btn" type="button" class="btn btn-xs btn-danger">Delete</button>
+            <button id="det-close-btn" type="button" class="btn btn-xs btn-ghost">✕</button>
+          </div>
+        </div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:16px;">
+          <!-- Meta line -->
+          <div id="det-meta-line" class="mono" style="font-size:11.5px;color:var(--text-muted);">—</div>
+
+          <!-- Key Metrics Grid -->
+          <div id="det-metrics-grid" class="form-3"></div>
+
+          <!-- Post-Test Recommended Use & Circuit Applications -->
+          <div id="det-use-box" class="card-soft" style="padding:11px 14px;border-left:4px solid var(--primary);">
+            <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);">Recommended Use &amp; Circuit Applications</div>
+            <div id="det-use-title" style="font-size:13.5px;font-weight:700;margin-top:2px;">—</div>
+            <div id="det-use-desc" style="font-size:12.5px;color:var(--text-dim);margin-top:2px;">—</div>
+          </div>
+
+          <!-- Stored Health Ruler -->
+          <div id="det-rulers-wrap" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+          <!-- Trend Chart + Past Runs Timeline -->
+          <div class="det-lower-grid">
+            <div class="card-soft" style="padding:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span style="font-size:12.5px;font-weight:700;">Measurement Trend Over Runs</span>
+                <span id="det-chart-scale" class="badge">linear</span>
+              </div>
+              <div id="det-trend-wrap"></div>
+            </div>
+            <div class="card-soft" style="padding:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span style="font-size:12.5px;font-weight:700;">Complete Past Test Runs</span>
+                <span id="det-runs-count" class="badge">0 runs</span>
+              </div>
+              <div id="det-runs-list" class="run-timeline"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALL STORED DEVICES TABLE -->
+      <div id="history-table-card" class="card">
+        <div class="card-header">
+          <div class="history-toolbar">
+            <div class="history-filters">
+              <input id="hist-search" class="input input-sm" style="max-width:250px;" type="text" placeholder="Search Unique ID, label, board..." />
+              <select id="hist-type-filter" class="select input-sm" style="width:140px;">
+                <option value="ALL">All Devices</option>
+                <option value="Resistor">Resistor</option>
+                <option value="Diode">Diode</option>
+                <option value="Capacitor">Capacitor</option>
+              </select>
+              <select id="hist-status-filter" class="select input-sm" style="width:160px;">
+                <option value="ALL">All Health Status</option>
+                <option value="Reuse Candidate">Reuse Candidate</option>
+                <option value="Review (Retest)">Review (Retest)</option>
+                <option value="Reject (Do Not Use)">Reject (Do Not Use)</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="btn-export-csv" type="button" class="btn btn-xs">Export CSV</button>
+              <button id="btn-export-json" type="button" class="btn btn-xs">Export JSON</button>
+              <button id="btn-import-json" type="button" class="btn btn-xs">Import JSON</button>
+              <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
+              <button id="btn-reset-demo" type="button" class="btn btn-xs btn-danger">Reset Demo</button>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Unique ID</th>
+                <th>Device</th>
+                <th>Label</th>
+                <th>Source</th>
+                <th>Latest Reading</th>
+                <th>Spec</th>
+                <th>Runs</th>
+                <th>Health Status</th>
+                <th>Last Tested</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 4: HEALTH RULES & POST-TEST USES GUIDE
+         ======================================================================= -->
+    <section id="section-guide">
+      <div class="section-head">
+        <div>
+          <h2>Screening Rules &amp; Post-Test Device Uses</h2>
+          <p>Quick reference for how ComponentDNA scores health and assigns circuit applications after testing.</p>
+        </div>
+      </div>
+      <div class="guide-grid">
+        <div class="card" style="padding:18px;border-top:3px solid var(--res);">
+          <h3 style="margin:0 0 8px;font-size:16px;font-weight:700;color:var(--res);">Resistor Rules</h3>
+          <p class="mono" style="font-size:12px;background:var(--surface-2);padding:8px 10px;border-radius:6px;border:1px solid var(--border);">ΔR% = ((R_meas − R_nom) / R_nom) × 100</p>
+          <ul style="padding-left:18px;margin:10px 0 0;font-size:13px;color:var(--text-dim);display:flex;flex-direction:column;gap:5px;">
+            <li><strong>Healthy:</strong> |ΔR%| ≤ ±Tolerance%</li>
+            <li><strong>Marginal (Review):</strong> Tol% &lt; |ΔR%| ≤ 1.5 × Tol%</li>
+            <li><strong>Reject:</strong> Open circuit, short, or &gt; 1.5 × Tol% drift</li>
+          </ul>
+          <p style="margin:12px 0 0;padding-top:10px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-dim);">
+            <strong style="color:var(--text);">Use after test:</strong> Current limiting (LEDs), voltage dividers, logic pull-up/pull-down, sensor biasing, and RC timing networks.
+          </p>
+        </div>
+
+        <div class="card" style="padding:18px;border-top:3px solid var(--dio);">
+          <h3 style="margin:0 0 8px;font-size:16px;font-weight:700;color:var(--dio);">Diode Rules</h3>
+          <p class="mono" style="font-size:12px;background:var(--surface-2);padding:8px 10px;border-radius:6px;border:1px solid var(--border);">Vf_min ≤ Vf_meas ≤ Vf_max</p>
+          <ul style="padding-left:18px;margin:10px 0 0;font-size:13px;color:var(--text-dim);display:flex;flex-direction:column;gap:5px;">
+            <li><strong>Healthy:</strong> Vf in family window &amp; reverse blocking OK</li>
+            <li><strong>Marginal (Review):</strong> Slight high/low Vf outside window</li>
+            <li><strong>Reject:</strong> Shorted (≤ 0.12 V), leaky reverse, or open junction</li>
+          </ul>
+          <p style="margin:12px 0 0;padding-top:10px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-dim);">
+            <strong style="color:var(--text);">Use after test:</strong> AC-to-DC rectification, reverse-polarity protection, relay/motor flyback snubbers, low-loss SMPS switching (Schottky), and indicators (LED).
+          </p>
+        </div>
+
+        <div class="card" style="padding:18px;border-top:3px solid var(--cap);">
+          <h3 style="margin:0 0 8px;font-size:16px;font-weight:700;color:var(--cap);">Capacitor Rules</h3>
+          <p class="mono" style="font-size:12px;background:var(--surface-2);padding:8px 10px;border-radius:6px;border:1px solid var(--border);">ΔC% within ±Tol%  &amp;  ESR ≤ Max Limit</p>
+          <ul style="padding-left:18px;margin:10px 0 0;font-size:13px;color:var(--text-dim);display:flex;flex-direction:column;gap:5px;">
+            <li><strong>Healthy:</strong> Both capacitance &amp; ESR pass limits</li>
+            <li><strong>Review:</strong> Elevated ESR or LCR meter untested</li>
+            <li><strong>Reject:</strong> Dried electrolyte (&lt; 20% C), shorted, or severe ESR</li>
+          </ul>
+          <p style="margin:12px 0 0;padding-top:10px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-dim);">
+            <strong style="color:var(--text);">Use after test:</strong> Power-supply smoothing &amp; ripple filtering (low ESR for SMPS), IC rail decoupling, signal coupling, and RC timing circuits.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 5: ESR VALIDATION EXPERIMENT (CAP A VS CAP B)
+         ======================================================================= -->
+    <section id="section-esr">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">ESR Validation Lab — Same Capacitance, Different Internal Loss</div>
+            <div class="card-sub">Demonstrates why ESP32 capacitance alone is not enough for ripple-current rails: P = I² × ESR</div>
+          </div>
+          <span class="badge badge-cap">Interactive Lab</span>
+        </div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="form-3">
+            <div class="field">
+              <label for="exp-c">Shared Capacitance (µF)</label>
+              <input id="exp-c" class="input mono" type="number" step="any" value="100" />
+            </div>
+            <div class="field">
+              <label for="exp-i">Ripple Current Irms (A)</label>
+              <input id="exp-i" class="input mono" type="number" step="0.1" min="0" value="1.5" />
+            </div>
+            <div class="field">
+              <label>Loss Multiplier</label>
+              <div id="exp-ratio-pill" class="badge badge-review" style="min-height:38px;justify-content:center;font-size:12px;">10.0× more heat in Cap B</div>
+            </div>
+          </div>
+          <div class="exp-cards">
+            <div class="card-soft" style="padding:14px;border-left:4px solid var(--pass);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="color:var(--pass);">Capacitor A (Healthy Low ESR)</strong>
+                <label class="mono" style="font-size:12px;display:inline-flex;align-items:center;gap:6px;">
+                  ESR
+                  <input id="exp-esr-a" class="input input-sm mono" style="width:76px;" type="number" step="0.01" min="0.001" value="0.10" />
+                  Ω
+                </label>
+              </div>
+              <div class="mono dim" style="font-size:12.5px;margin-top:8px;">
+                Power Loss: <strong id="exp-loss-a" style="color:var(--pass);">0.225 W</strong> &nbsp;·&nbsp; Ripple Drop: <strong id="exp-drop-a">0.15 V</strong>
+              </div>
+              <div class="exp-meter"><span id="exp-bar-a" style="background:var(--pass);width:10%;"></span></div>
+            </div>
+            <div class="card-soft" style="padding:14px;border-left:4px solid var(--reject);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="color:var(--reject);">Capacitor B (Degraded High ESR)</strong>
+                <label class="mono" style="font-size:12px;display:inline-flex;align-items:center;gap:6px;">
+                  ESR
+                  <input id="exp-esr-b" class="input input-sm mono" style="width:76px;" type="number" step="0.01" min="0.001" value="1.00" />
+                  Ω
+                </label>
+              </div>
+              <div class="mono dim" style="font-size:12.5px;margin-top:8px;">
+                Power Loss: <strong id="exp-loss-b" style="color:var(--reject);">2.250 W</strong> &nbsp;·&nbsp; Ripple Drop: <strong id="exp-drop-b">1.50 V</strong>
+              </div>
+              <div class="exp-meter"><span id="exp-bar-b" style="background:var(--reject);width:100%;"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <div><strong>ComponentDNA</strong> · CircuitX (CX01) · Team Ohm Revive · BMSIT&amp;M</div>
+      <div class="mono">Local Storage Key: componentdna_website_records_v1 · Screening only (not safety certification)</div>
+    </div>
+  </footer>
+
+  <!-- Custom Modal (Replaces alert / confirm) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="card-header">
+        <h3 id="modal-title" class="card-title">Dialog</h3>
+        <button id="modal-close-x" type="button" class="btn btn-xs btn-ghost">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-foot" class="modal-foot"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-stack" class="toast-stack no-print" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       COMPLETE JAVASCRIPT APPLICATION LOGIC (Zero placeholders)
+       ========================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'componentdna_website_records_v1';
+      const THEME_KEY = 'componentdna_website_theme';
+      const DEVICES = ['Resistor', 'Diode', 'Capacitor'];
+      const ID_PREFIX = { Resistor: 'RES', Diode: 'DIO', Capacitor: 'CAP' };
+      const TYPE_COLOR = { Resistor: 'var(--res)', Diode: 'var(--dio)', Capacitor: 'var(--cap)' };
+      const DIODE_FAMILIES = {
+        Silicon:   { min: 0.50, max: 0.85, scaleMax: 1.50, openAt: 1.80 },
+        Schottky:  { min: 0.15, max: 0.45, scaleMax: 1.20, openAt: 1.80 },
+        Germanium: { min: 0.20, max: 0.38, scaleMax: 1.00, openAt: 1.80 },
+        LED:       { min: 1.60, max: 3.40, scaleMax: 4.50, openAt: 4.20 }
+      };
+
+      let records = [];
+      let activeDevice = 'Resistor';
+      let idMode = 'new';
+      let selectedRecordId = null;
+      let serialPort = null;
+      let serialReader = null;
+      let serialKeepReading = false;
+      let serialReadableClosed = null;
+
+      const $ = id => document.getElementById(id);
+
+      function esc(str) {
+        return String(str ?? '').replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function numOrNull(v) {
+        if (v === '' || v == null) return null;
+        const n = Number(v);
+        return Number.isFinite(n) ? n : null;
+      }
+
+      function fmtOhm(ohms) {
+        if (!Number.isFinite(ohms)) return '—';
+        if (ohms >= 1e6) return `${(ohms / 1e6).toFixed(2)} MΩ`;
+        if (ohms >= 1e3) return `${(ohms / 1e3).toFixed(2)} kΩ`;
+        return `${ohms.toFixed(ohms < 10 ? 2 : 1)} Ω`;
+      }
+
+      function fmtDate(iso) {
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso || '—');
+        return d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      }
+
+      function statusBadgeClass(s) {
+        if (s === 'Reuse Candidate') return 'badge-pass';
+        if (s === 'Reject (Do Not Use)') return 'badge-reject';
+        return 'badge-review';
+      }
+
+      function statusShort(s) {
+        if (s === 'Reuse Candidate') return 'REUSE';
+        if (s === 'Reject (Do Not Use)') return 'REJECT';
+        return 'REVIEW';
+      }
+
+      function typeBadgeClass(t) {
+        if (t === 'Resistor') return 'badge-res';
+        if (t === 'Diode') return 'badge-dio';
+        return 'badge-cap';
+      }
+
+      function showToast(msg, kind = 'info') {
+        const stack = $('toast-stack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = `toast ${kind}`;
+        el.textContent = msg;
+        stack.appendChild(el);
+        setTimeout(() => el.remove(), 3600);
+      }
+
+      function copyText(text, label = 'Copied to clipboard.') {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(label, 'success');
+        } catch (err) {
+          showToast('Copy failed — select and copy manually.', 'error');
+        }
+      }
+
+      function openModal({ title, html, buttons }) {
+        $('modal-title').textContent = title;
+        $('modal-body').innerHTML = html;
+        const foot = $('modal-foot');
+        foot.innerHTML = '';
+        (buttons || [{ label: 'Close', cls: 'btn-sm btn-primary' }]).forEach(b => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `btn ${b.cls || 'btn-sm'}`;
+          btn.textContent = b.label;
+          btn.onclick = () => {
+            const shouldClose = b.onClick ? b.onClick() !== false : true;
+            if (shouldClose) closeModal();
+          };
+          foot.appendChild(btn);
+        });
+        $('modal-backdrop').classList.remove('hidden');
+      }
+
+      function closeModal() { $('modal-backdrop').classList.add('hidden'); }
+
+      /* =====================================================================
+         SEED DATA (3 Resistors · 3 Diodes · 3 Capacitors with Multi-Run History)
+         ===================================================================== */
+      function getSeedRecords() {
+        const minsAgo = m => new Date(Date.now() - m * 60000).toISOString();
+        return [
+          {
+            id: 'RES-0001', type: 'Resistor', label: '1 kΩ ±1% Metal Film', source: 'Lab Sensor PCB',
+            runs: [
+              { timestamp: minsAgo(360), mode: 'ESP32 Serial', r: 998.6, nominal: 1000, tol: 1, status: 'Reuse Candidate', reason: 'ΔR% -0.14% within ±1% tolerance.', notes: 'Clean leads, out of circuit.' },
+              { timestamp: minsAgo(150), mode: 'ESP32 Serial', r: 1001.2, nominal: 1000, tol: 1, status: 'Reuse Candidate', reason: 'ΔR% +0.12% within ±1% tolerance.', notes: 'Re-verified after cooldown.' },
+              { timestamp: minsAgo(24),  mode: 'ESP32 Serial', r: 999.4, nominal: 1000, tol: 1, status: 'Reuse Candidate', reason: 'ΔR% -0.06% within ±1% tolerance.', notes: 'Stable precision part.' }
+            ]
+          },
+          {
+            id: 'RES-0002', type: 'Resistor', label: '1 kΩ ±5% Carbon Film', source: 'UPS Control Board',
+            runs: [
+              { timestamp: minsAgo(520), mode: 'Manual', r: 1042, nominal: 1000, tol: 5, status: 'Reuse Candidate', reason: 'ΔR% +4.20% within ±5% tolerance.', notes: 'Near upper band edge.' },
+              { timestamp: minsAgo(88),  mode: 'Manual', r: 1065, nominal: 1000, tol: 5, status: 'Review (Retest)', reason: 'Marginal drift (+6.50% exceeds ±5%).', notes: 'Avoid precision dividers.' }
+            ]
+          },
+          {
+            id: 'RES-0003', type: 'Resistor', label: '10 kΩ ±5% Pull-up', source: 'Printer PSU',
+            runs: [
+              { timestamp: minsAgo(640), mode: 'Manual', r: 11850, nominal: 10000, tol: 5, status: 'Reject (Do Not Use)', reason: 'High-resistance thermal drift (+18.5%).', notes: 'Discolored body.' },
+              { timestamp: minsAgo(105), mode: 'Manual', r: 18400, nominal: 10000, tol: 5, status: 'Reject (Do Not Use)', reason: 'Severe high-R drift (+84.0%).', notes: 'Flagged for discard.' }
+            ]
+          },
+          {
+            id: 'DIO-0001', type: 'Diode', label: '1N4007 Silicon Rectifier', source: 'AC Adapter Bridge',
+            runs: [
+              { timestamp: minsAgo(400), mode: 'ESP32 Serial', vf: 0.68, vfMin: 0.50, vfMax: 0.85, family: 'Silicon', rev: 'OK', status: 'Reuse Candidate', reason: 'Vf 0.68 V inside 0.50–0.85 V window.', notes: 'Reverse blocking verified.' },
+              { timestamp: minsAgo(160), mode: 'ESP32 Serial', vf: 0.67, vfMin: 0.50, vfMax: 0.85, family: 'Silicon', rev: 'OK', status: 'Reuse Candidate', reason: 'Vf 0.67 V inside 0.50–0.85 V window.', notes: '' },
+              { timestamp: minsAgo(22),  mode: 'ESP32 Serial', vf: 0.69, vfMin: 0.50, vfMax: 0.85, family: 'Silicon', rev: 'OK', status: 'Reuse Candidate', reason: 'Vf 0.69 V inside 0.50–0.85 V window.', notes: 'Ready for bridge reuse.' }
+            ]
+          },
+          {
+            id: 'DIO-0002', type: 'Diode', label: 'SS14 Schottky Diode', source: 'Buck Converter',
+            runs: [
+              { timestamp: minsAgo(460), mode: 'Manual', vf: 0.26, vfMin: 0.15, vfMax: 0.45, family: 'Schottky', rev: 'OK', status: 'Reuse Candidate', reason: 'Vf 0.26 V inside 0.15–0.45 V window.', notes: '' },
+              { timestamp: minsAgo(74),  mode: 'Manual', vf: 0.28, vfMin: 0.15, vfMax: 0.45, family: 'Schottky', rev: 'OK', status: 'Reuse Candidate', reason: 'Vf 0.28 V inside 0.15–0.45 V window.', notes: 'Low forward loss.' }
+            ]
+          },
+          {
+            id: 'DIO-0003', type: 'Diode', label: '1N4007 Surge Input', source: 'Surge Strip',
+            runs: [
+              { timestamp: minsAgo(710), mode: 'Manual', vf: 0.41, vfMin: 0.50, vfMax: 0.85, family: 'Silicon', rev: 'Untested', status: 'Review (Retest)', reason: 'Low Vf below 0.50 V silicon limit.', notes: 'Needs reverse check.' },
+              { timestamp: minsAgo(148), mode: 'Manual', vf: 0.04, vfMin: 0.50, vfMax: 0.85, family: 'Silicon', rev: 'Leaky', status: 'Reject (Do Not Use)', reason: 'Shorted diode junction (Vf 0.04 V).', notes: 'Failed both directions.' }
+            ]
+          },
+          {
+            id: 'CAP-0001', type: 'Capacitor', label: '1000 µF 25V Electrolytic', source: 'ATX PSU Board #2',
+            runs: [
+              { timestamp: minsAgo(310), mode: 'ESP32 Serial', c: 998.7, nominal: 1000, tol: 20, esr: 0.062, maxEsr: 0.20, lcrUntested: false, status: 'Reuse Candidate', reason: 'Capacitance (-0.1%) and ESR 0.062 Ω are both within healthy limits.', notes: 'Flat top, healthy vent.' },
+              { timestamp: minsAgo(120), mode: 'ESP32 Serial', c: 996.4, nominal: 1000, tol: 20, esr: 0.068, maxEsr: 0.20, lcrUntested: false, status: 'Reuse Candidate', reason: 'Capacitance (-0.4%) and ESR 0.068 Ω are both within healthy limits.', notes: '' },
+              { timestamp: minsAgo(18),  mode: 'ESP32 Serial', c: 992.1, nominal: 1000, tol: 20, esr: 0.071, maxEsr: 0.20, lcrUntested: false, status: 'Reuse Candidate', reason: 'Capacitance (-0.8%) and ESR 0.071 Ω are both within healthy limits.', notes: 'Good for PSU smoothing.' }
+            ]
+          },
+          {
+            id: 'CAP-0002', type: 'Capacitor', label: '100 µF 16V Filter Cap', source: 'Monitor SMPS',
+            runs: [
+              { timestamp: minsAgo(560), mode: 'Manual', c: 101.2, nominal: 100, tol: 20, esr: 0.14, maxEsr: 0.30, lcrUntested: false, status: 'Reuse Candidate', reason: 'Capacitance (+1.2%) and ESR 0.14 Ω are both within healthy limits.', notes: '' },
+              { timestamp: minsAgo(62),  mode: 'Manual', c: 100.4, nominal: 100, tol: 20, esr: 1.05, maxEsr: 0.30, lcrUntested: false, status: 'Review (Retest)', reason: 'Hidden fault: ESR 1.05 Ω exceeds 0.30 Ω limit despite good µF.', notes: 'Matches Cap B demo.' }
+            ]
+          },
+          {
+            id: 'CAP-0003', type: 'Capacitor', label: '470 µF 25V Bulk Cap', source: 'DVD Power Board',
+            runs: [
+              { timestamp: minsAgo(780), mode: 'Manual', c: 410, nominal: 470, tol: 20, esr: 0.35, maxEsr: 0.25, lcrUntested: false, status: 'Review (Retest)', reason: 'ESR 0.35 Ω exceeds 0.25 Ω limit.', notes: '' },
+              { timestamp: minsAgo(195), mode: 'Manual', c: 285, nominal: 470, tol: 20, esr: 2.40, maxEsr: 0.25, lcrUntested: false, status: 'Reject (Do Not Use)', reason: 'Severe capacitance loss (-39.4%) & elevated ESR.', notes: 'Dried electrolyte.' }
+            ]
+          }
+        ];
+      }
+
+      function sanitizeRecords(list) {
+        if (!Array.isArray(list)) return [];
+        return list.filter(r => r && r.id && DEVICES.includes(r.type) && Array.isArray(r.runs) && r.runs.length > 0);
+      }
+
+      let saveQueue = Promise.resolve();
+      let backendOnline = false;
+
+      async function loadRecords() {
+        let cached = [];
+        try {
+          const old = localStorage.getItem(STORAGE_KEY);
+          if (old) cached = sanitizeRecords(JSON.parse(old));
+        } catch (err) { /* Browser cache may be unavailable. */ }
+
+        try {
+          const response = await fetch('/api/records', { cache: 'no-store' });
+          if (!response.ok) throw new Error(`API returned ${response.status}`);
+          const serverRecords = sanitizeRecords(await response.json());
+          backendOnline = true;
+          if (serverRecords.length) {
+            records = serverRecords;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (err) { /* cache is optional */ }
+            return;
+          }
+
+          // First launch: migrate older browser data, or seed the demo once.
+          records = cached.length ? cached : getSeedRecords();
+          await saveRecords();
+          return;
+        } catch (err) {
+          backendOnline = false;
+          records = cached.length ? cached : getSeedRecords();
+          showToast('Backend not reachable. Start ComponentDNA with run.bat; browser-only changes will not sync.', 'error');
+        }
+      }
+
+      function saveRecords(replaceAll = false) {
+        const snapshot = JSON.stringify(records);
+        try { localStorage.setItem(STORAGE_KEY, snapshot); } catch (err) { /* local cache is optional */ }
+
+        // Queue writes so rapid saves cannot overwrite a newer snapshot with an older one.
+        saveQueue = saveQueue.catch(() => {}).then(async () => {
+          const response = await fetch(replaceAll ? '/api/records/replace' : '/api/records', {
+            method: replaceAll ? 'POST' : 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: snapshot
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(result.error || `API returned ${response.status}`);
+          backendOnline = true;
+          return result;
+        }).catch(err => {
+          backendOnline = false;
+          showToast(`Database sync failed: ${err.message}. Keep the Flask window running.`, 'error');
+        });
+        return saveQueue;
+      }
+
+      function nextIdForType(type) {
+        const prefix = ID_PREFIX[type] || 'CMP';
+        let maxN = 0;
+        const re = new RegExp(`^${prefix}-(\\d+)$`);
+        records.forEach(r => {
+          const m = re.exec(String(r.id || ''));
+          if (m) maxN = Math.max(maxN, parseInt(m[1], 10));
+        });
+        return `${prefix}-${String(maxN + 1).padStart(4, '0')}`;
+      }
+
+      /* =====================================================================
+         HEALTH EVALUATION ENGINE (Resistor · Diode · Capacitor)
+         ===================================================================== */
+      function evaluateHealth(type, p) {
+        if (type === 'Resistor') {
+          const r = numOrNull(p.r);
+          const nom = numOrNull(p.nominal);
+          const tol = Math.max(0.1, numOrNull(p.tol) ?? 5);
+          if (r == null) return { ready: false, status: 'Waiting', reason: 'Enter a measured resistance value from ESP32 or manual entry.', delta: null, sigs: [] };
+          if (nom == null || nom <= 0) return { ready: true, status: 'Review (Retest)', reason: 'Nominal Ω unknown — verify color bands or datasheet first.', delta: null, sigs: [] };
+
+          const isOpen = r >= Math.max(nom * 10, 1e6);
+          const delta = ((r - nom) / nom) * 100;
+          const isShort = !isOpen && r <= Math.max(0.5, nom * 0.05) && nom >= 10;
+          const isHigh = !isOpen && delta > tol * 1.5;
+          const isLow = !isOpen && !isShort && delta < -tol * 1.5;
+          const isMarg = !isOpen && !isShort && Math.abs(delta) > tol && Math.abs(delta) <= tol * 1.5;
+          const sigs = [
+            { name: 'Open Circuit', rule: 'R ≥ 10× nominal', match: isOpen, level: 'reject' },
+            { name: 'High-R Thermal Drift', rule: `ΔR% > +${(tol * 1.5).toFixed(1)}%`, match: isHigh, level: 'reject' },
+            { name: 'Low-R Drift / Short', rule: `ΔR% < −${(tol * 1.5).toFixed(1)}%`, match: isShort || isLow, level: 'reject' },
+            { name: 'Marginal Drift', rule: `±${tol}% < |ΔR%| ≤ ±${(tol * 1.5).toFixed(1)}%`, match: isMarg, level: 'review' }
+          ];
+          if (isOpen) return { ready: true, status: 'Reject (Do Not Use)', reason: `Open circuit detected (${fmtOhm(r)} vs ${fmtOhm(nom)}).`, delta, sigs };
+          if (isShort) return { ready: true, status: 'Reject (Do Not Use)', reason: `Shorted or charred coating (${fmtOhm(r)}).`, delta, sigs };
+          if (isHigh) return { ready: true, status: 'Reject (Do Not Use)', reason: `High-resistance thermal drift (+${delta.toFixed(1)}% > +${(tol * 1.5).toFixed(1)}%).`, delta, sigs };
+          if (isLow) return { ready: true, status: 'Reject (Do Not Use)', reason: `Low-resistance drift (${delta.toFixed(1)}% < −${(tol * 1.5).toFixed(1)}%).`, delta, sigs };
+          if (isMarg) return { ready: true, status: 'Review (Retest)', reason: `Marginal drift (${delta >= 0 ? '+' : ''}${delta.toFixed(2)}% exceeds ±${tol}%).`, delta, sigs };
+          return { ready: true, status: 'Reuse Candidate', reason: `ΔR% ${delta >= 0 ? '+' : ''}${delta.toFixed(2)}% sits cleanly inside ±${tol}% tolerance.`, delta, sigs };
+        }
+
+        if (type === 'Diode') {
+          const vf = numOrNull(p.vf);
+          const fam = p.family || 'Silicon';
+          const vfMin = numOrNull(p.vfMin) ?? (DIODE_FAMILIES[fam]?.min ?? 0.50);
+          const vfMax = numOrNull(p.vfMax) ?? (DIODE_FAMILIES[fam]?.max ?? 0.85);
+          const rev = p.rev || 'Untested';
+          if (vf == null) return { ready: false, status: 'Waiting', reason: 'Enter a forward voltage (Vf) reading from ESP32 or manual entry.', delta: null, sigs: [] };
+
+          const openAt = vfMax > 1.5 ? 4.20 : 1.80;
+          const isShort = vf <= 0.12 || rev === 'Leaky';
+          const isOpen = !isShort && vf >= openAt;
+          const isHigh = !isShort && !isOpen && vf > vfMax;
+          const isLow = !isShort && !isOpen && vf < vfMin;
+          const sigs = [
+            { name: 'Shorted / Leaky Junction', rule: 'Vf ≤ 0.12 V or Rev Leaky', match: isShort, level: 'reject' },
+            { name: 'Open Junction', rule: `Vf ≥ ${openAt.toFixed(2)} V`, match: isOpen, level: 'reject' },
+            { name: 'High Forward Drop', rule: `Vf > ${vfMax.toFixed(2)} V`, match: isHigh, level: vf > vfMax + 0.35 ? 'reject' : 'review' },
+            { name: 'Low Vf / Drift', rule: `Vf < ${vfMin.toFixed(2)} V`, match: isLow, level: 'review' }
+          ];
+          if (isShort) return { ready: true, status: 'Reject (Do Not Use)', reason: `Shorted or reverse-leaky diode junction (Vf ${vf.toFixed(2)} V, Rev: ${rev}).`, delta: null, sigs };
+          if (isOpen) return { ready: true, status: 'Reject (Do Not Use)', reason: `Open diode junction (Vf ${vf.toFixed(2)} V ≥ ${openAt.toFixed(2)} V).`, delta: null, sigs };
+          if (vf > vfMax + 0.35) return { ready: true, status: 'Reject (Do Not Use)', reason: `Severely high Vf drop (${vf.toFixed(2)} V >> ${vfMax.toFixed(2)} V).`, delta: null, sigs };
+          if (isHigh || isLow) return { ready: true, status: 'Review (Retest)', reason: `Vf ${vf.toFixed(2)} V sits outside ${vfMin.toFixed(2)}–${vfMax.toFixed(2)} V ${fam} window.`, delta: null, sigs };
+          return { ready: true, status: 'Reuse Candidate', reason: `Vf ${vf.toFixed(2)} V is inside the healthy ${vfMin.toFixed(2)}–${vfMax.toFixed(2)} V ${fam} window.`, delta: null, sigs };
+        }
+
+        // Capacitor
+        const c = numOrNull(p.c);
+        const nom = numOrNull(p.nominal);
+        const tol = Math.max(1, numOrNull(p.tol) ?? 20);
+        const untested = Boolean(p.lcrUntested);
+        const esr = untested ? null : numOrNull(p.esr);
+        const maxEsr = Math.max(0.01, numOrNull(p.maxEsr) ?? 0.20);
+        if (c == null) return { ready: false, status: 'Waiting', reason: 'Enter capacitance (µF) and optional lab LCR ESR (Ω).', delta: null, sigs: [] };
+
+        const isShort = c <= 0.05 || (!untested && esr != null && esr <= 0.005);
+        if (isShort) {
+          return {
+            ready: true, status: 'Reject (Do Not Use)', reason: 'Shorted or dielectric-breakdown capacitor.', delta: null,
+            sigs: [{ name: 'Shorted / Breakdown', rule: 'C ≈ 0 or ESR ≈ 0 Ω', match: true, level: 'reject' }]
+          };
+        }
+        if (nom == null || nom <= 0) return { ready: true, status: 'Review (Retest)', reason: 'Nominal µF unknown — check body markings before reuse.', delta: null, sigs: [] };
+        const delta = ((c - nom) / nom) * 100;
+        const isOpen = c < nom * 0.2;
+        const severeEsr = !untested && esr != null && esr > maxEsr * 6;
+        const highEsr = !untested && esr != null && esr > maxEsr;
+        const severeCap = Math.abs(delta) > tol * 1.5;
+        const margCap = !severeCap && Math.abs(delta) > tol;
+        const sigs = [
+          { name: 'Open / Dried Electrolyte', rule: 'C < 20% nominal', match: isOpen, level: 'reject' },
+          { name: 'High-ESR Hidden Fault', rule: `ESR > ${maxEsr} Ω limit`, match: highEsr, level: severeEsr ? 'reject' : 'review' },
+          { name: 'Capacitance Out of Tol', rule: `|ΔC%| > ${tol}%`, match: severeCap || margCap, level: severeCap ? 'reject' : 'review' }
+        ];
+        if (isOpen) return { ready: true, status: 'Reject (Do Not Use)', reason: `Open or dried electrolyte (${delta.toFixed(1)}% of nominal).`, delta, sigs };
+        if (severeCap) return { ready: true, status: 'Reject (Do Not Use)', reason: `Capacitance far out of tolerance (${delta >= 0 ? '+' : ''}${delta.toFixed(1)}%).`, delta, sigs };
+        if (severeEsr) return { ready: true, status: 'Reject (Do Not Use)', reason: `Severe ESR fault (${esr} Ω >> ${maxEsr} Ω limit).`, delta, sigs };
+        if (highEsr) return { ready: true, status: 'Review (Retest)', reason: `Hidden fault: ESR ${esr} Ω exceeds ${maxEsr} Ω limit despite good µF.`, delta, sigs };
+        if (margCap) return { ready: true, status: 'Review (Retest)', reason: `Marginal capacitance drift (${delta >= 0 ? '+' : ''}${delta.toFixed(1)}%).`, delta, sigs };
+        if (untested || esr == null) return { ready: true, status: 'Review (Retest)', reason: 'Capacitance is in spec, but ESR is untested (LCR check required).', delta, sigs };
+        return { ready: true, status: 'Reuse Candidate', reason: `Capacitance (${delta >= 0 ? '+' : ''}${delta.toFixed(1)}%) and ESR ${esr} Ω are both within healthy limits.`, delta, sigs };
+      }
+
+      /* Post-Test Recommended Device Use (Based on Measured Hardware Value & Health) */
+      function getRecommendedUse(type, p, ev) {
+        if (!ev || !ev.ready) {
+          if (type === 'Resistor') {
+            return {
+              title: 'General Resistor Applications',
+              desc: 'Limits current, divides voltage, sets transistor bias, and pulls logic pins high/low. Capture a reading from hardware to match a specific role.',
+              color: 'var(--border-strong)'
+            };
+          }
+          if (type === 'Diode') {
+            return {
+              title: 'General Diode Applications',
+              desc: 'Enforces one-way current flow for rectification, reverse-polarity protection, flyback clamping, or indicators. Capture Vf from hardware to classify.',
+              color: 'var(--border-strong)'
+            };
+          }
+          return {
+            title: 'General Capacitor Applications',
+            desc: 'Stores charge, smooths power-supply ripple, decouples IC noise, and couples AC signals. Capture capacitance and ESR to verify suitability.',
+            color: 'var(--border-strong)'
+          };
+        }
+
+        if (ev.status === 'Reject (Do Not Use)') {
+          const risk = type === 'Resistor'
+            ? 'Failed resistors can open unexpectedly, shift circuit voltages, or overheat under load.'
+            : type === 'Diode'
+              ? 'Failed diodes can short supply rails or fail to block reverse current and inductive spikes.'
+              : 'Failed capacitors can overheat, vent, pass severe ripple, or short the power rail.';
+          return {
+            title: 'Do Not Reuse — Recycle / Discard',
+            desc: `${risk} Remove from usable salvage stock.`,
+            color: 'var(--reject)'
+          };
+        }
+
+        if (type === 'Resistor') {
+          const r = numOrNull(p.r) ?? 0;
+          const tol = numOrNull(p.tol) ?? 5;
+          if (ev.status === 'Review (Retest)') {
+            return {
+              title: 'Non-Critical Roles Only (Retest Recommended)',
+              desc: 'Avoid precision voltage dividers, ADC references, or RC timing. Safe only for rough pull-up/pull-down pins or non-critical LED ballast after confirming value.',
+              color: 'var(--review)'
+            };
+          }
+          let role = 'General-purpose biasing, pull-up/pull-down logic, and RC timing.';
+          if (r < 100) role = 'Low-ohm current limiting, damping, soft-start paths, or current-sensing shunts (check wattage rating).';
+          else if (r < 2200) role = 'LED current limiting, transistor base drive, low-impedance voltage dividers, and snubber networks.';
+          else if (r < 100000) role = 'Digital pull-up/pull-down lines, op-amp feedback loops, transistor biasing, and RC timing filters.';
+          else role = 'High-impedance sensing, capacitor bleed discharge paths, and long-constant RC delays.';
+          const prec = tol <= 1 ? ' ±1% tolerance supports precision dividers and sensor bridges.' : ' Best for standard analog/digital bench builds.';
+          return {
+            title: `Approved for Reuse (${fmtOhm(r)})`,
+            desc: role + prec,
+            color: 'var(--pass)'
+          };
+        }
+
+        if (type === 'Diode') {
+          const fam = p.family || 'Silicon';
+          const revNote = p.rev === 'Untested' ? ' Verify reverse blocking before installing on power rails.' : '';
+          if (ev.status === 'Review (Retest)') {
+            return {
+              title: 'Bench / Low-Current Signal Check Only',
+              desc: 'Re-test forward drop and reverse leakage before using in power rectification or inductive flyback protection.',
+              color: 'var(--review)'
+            };
+          }
+          const famUses = {
+            Silicon:   'AC-to-DC bridge rectification, reverse-polarity protection, relay/motor flyback snubbers, and general voltage clamping.',
+            Schottky:  'Switching power supplies (SMPS), buck/boost converters, low-drop power OR-ing rails, solar bypass, and fast reverse-polarity protection.',
+            Germanium: 'RF signal detection, crystal radio demodulation, low-level peak detection, and soft audio clipping circuits.',
+            LED:       'Visual status indicators, power-on pilots, fault signaling, and panel illumination (always pair with a series current-limiting resistor).'
+          };
+          return {
+            title: `Approved for Reuse (${fam} Diode)`,
+            desc: (famUses[fam] || famUses.Silicon) + revNote,
+            color: 'var(--pass)'
+          };
+        }
+
+        // Capacitor
+        const c = numOrNull(p.c) ?? 0;
+        const esr = p.lcrUntested ? null : numOrNull(p.esr);
+        if (ev.status === 'Review (Retest)') {
+          if (p.lcrUntested || esr == null) {
+            return {
+              title: 'Hold Until ESR Verified (LCR Required)',
+              desc: 'Capacitance looks usable, but do not install in switching power supplies or high-ripple rails until ESR is confirmed on an LCR meter.',
+              color: 'var(--review)'
+            };
+          }
+          const maxEsr = numOrNull(p.maxEsr) ?? 0.20;
+          if (esr > maxEsr) {
+            return {
+              title: 'Low-Current Hobby Use Only (High ESR)',
+              desc: 'Avoid SMPS and high-ripple-current rails (causes internal heating). Acceptable only for low-current RC timing, LED fading, or non-critical lab experiments.',
+              color: 'var(--review)'
+            };
+          }
+          return {
+            title: 'Non-Critical Filtering Only',
+            desc: 'Marginal capacitance drift — use only where exact µF value is non-critical, such as simple bulk hobby filtering.',
+            color: 'var(--review)'
+          };
+        }
+        let capRole = 'Local power-rail decoupling, linear regulator stabilization, and low-frequency coupling.';
+        if (c >= 470) capRole = 'Bulk power-supply smoothing, DC bus reservoir filtering, audio amp rail stabilization, and surge buffering.';
+        else if (c < 10) capRole = 'Signal coupling, op-amp rail bypassing, high-frequency noise suppression, and RC timing networks.';
+        const esrNote = esr != null && esr <= 0.15 ? ` Low ESR (${esr} Ω) makes it well-suited for SMPS ripple-current rails.` : '';
+        return {
+          title: `Approved for Reuse (${c} µF)`,
+          desc: capRole + esrNote,
+          color: 'var(--pass)'
+        };
+      }
+
+      function primaryReadingText(type, run) {
+        if (!run) return '—';
+        if (type === 'Resistor') return run.r != null ? fmtOhm(run.r) : '—';
+        if (type === 'Diode') return run.vf != null ? `${Number(run.vf).toFixed(2)} V` : '—';
+        return run.c != null ? `${run.c} µF` : '—';
+      }
+
+      function numericValue(type, run) {
+        if (!run) return null;
+        if (type === 'Resistor') return numOrNull(run.r);
+        if (type === 'Diode') return numOrNull(run.vf);
+        return numOrNull(run.c);
+      }
+
+      function specText(type, run) {
+        if (!run) return '—';
+        if (type === 'Resistor') return run.nominal ? `${fmtOhm(run.nominal)} ±${run.tol ?? 5}%` : 'Unknown';
+        if (type === 'Diode') return `${(run.vfMin ?? 0.50).toFixed(2)}–${(run.vfMax ?? 0.85).toFixed(2)} V (${run.family || 'Silicon'})`;
+        return run.nominal ? `${run.nominal} µF ±${run.tol ?? 20}%` : 'Unknown';
+      }
+
+      function buildRulersHTML(type, run) {
+        if (type === 'Resistor') {
+          const r = numOrNull(run.r);
+          const nom = numOrNull(run.nominal);
+          const tol = Math.max(0.1, numOrNull(run.tol) ?? 5);
+          if (r == null || nom == null || nom <= 0) return '';
+          const delta = ((r - nom) / nom) * 100;
+          const pos = Math.max(2, Math.min(98, 50 + (delta / (tol * 2)) * 50));
+          const pMw = (0.01 * 0.01) * r * 1000;
+          return `
+            <div class="ruler-block">
+              <div class="ruler-head">
+                <span>Resistance Drift Band (ΔR% = ${delta >= 0 ? '+' : ''}${delta.toFixed(2)}%)</span>
+                <span class="mono">${r >= Math.max(nom * 10, 1e6) ? 'OPEN' : `P@10mA: ${pMw.toFixed(1)} mW`}</span>
+              </div>
+              <div class="ruler-track">
+                <div class="rseg-reject" style="width:20%;"></div>
+                <div class="rseg-review" style="width:10%;"></div>
+                <div class="rseg-pass" style="width:40%;"></div>
+                <div class="rseg-review" style="width:10%;"></div>
+                <div class="rseg-reject" style="width:20%;"></div>
+                <div class="ruler-needle" style="left:${pos}%;"></div>
+              </div>
+              <div class="ruler-ticks mono">
+                <span>−${(tol * 2).toFixed(0)}%</span><span>−${tol}%</span><span>0%</span><span>+${tol}%</span><span>+${(tol * 2).toFixed(0)}%</span>
+              </div>
+            </div>`;
+        }
+
+        if (type === 'Diode') {
+          const vf = numOrNull(run.vf);
+          if (vf == null) return '';
+          const fam = run.family || 'Silicon';
+          const cfg = DIODE_FAMILIES[fam] || DIODE_FAMILIES.Silicon;
+          const vfMin = numOrNull(run.vfMin) ?? cfg.min;
+          const vfMax = numOrNull(run.vfMax) ?? cfg.max;
+          const sc = Math.max(cfg.scaleMax, vfMax + 0.6);
+          const pos = Math.max(2, Math.min(98, (vf / sc) * 100));
+          const wShort = (0.12 / sc) * 100;
+          const wLow = Math.max(0, ((vfMin - 0.12) / sc) * 100);
+          const wPass = Math.max(4, ((vfMax - vfMin) / sc) * 100);
+          const wHigh = Math.max(0, (0.35 / sc) * 100);
+          const wOpen = Math.max(0, 100 - wShort - wLow - wPass - wHigh);
+          return `
+            <div class="ruler-block">
+              <div class="ruler-head">
+                <span>Forward Voltage Window (${fam})</span>
+                <span class="mono">Vf = ${vf.toFixed(2)} V</span>
+              </div>
+              <div class="ruler-track">
+                <div class="rseg-reject" style="width:${wShort}%;"></div>
+                <div class="rseg-review" style="width:${wLow}%;"></div>
+                <div class="rseg-pass" style="width:${wPass}%;"></div>
+                <div class="rseg-review" style="width:${wHigh}%;"></div>
+                <div class="rseg-reject" style="width:${wOpen}%;"></div>
+                <div class="ruler-needle" style="left:${pos}%;"></div>
+              </div>
+              <div class="ruler-ticks mono">
+                <span>0 V</span><span>${vfMin.toFixed(2)} V</span><span>${vfMax.toFixed(2)} V</span><span>${sc.toFixed(1)} V</span>
+              </div>
+            </div>`;
+        }
+
+        // Capacitor dual rulers
+        const c = numOrNull(run.c);
+        const nom = numOrNull(run.nominal);
+        const tol = Math.max(1, numOrNull(run.tol) ?? 20);
+        const esr = run.lcrUntested ? null : numOrNull(run.esr);
+        const maxEsr = Math.max(0.01, numOrNull(run.maxEsr) ?? 0.20);
+        if (c == null || nom == null || nom <= 0) return '';
+        const delta = ((c - nom) / nom) * 100;
+        const cPos = Math.max(2, Math.min(98, 50 + (delta / (tol * 2)) * 50));
+        const ePos = esr == null ? 2 : Math.max(2, Math.min(98, (esr / (maxEsr * 3)) * 100));
+        return `
+          <div class="ruler-block">
+            <div class="ruler-head">
+              <span>Capacitance Tolerance Band (ΔC% = ${delta >= 0 ? '+' : ''}${delta.toFixed(1)}%)</span>
+              <span class="mono">${c} µF</span>
+            </div>
+            <div class="ruler-track">
+              <div class="rseg-reject" style="width:20%;"></div>
+              <div class="rseg-review" style="width:10%;"></div>
+              <div class="rseg-pass" style="width:40%;"></div>
+              <div class="rseg-review" style="width:10%;"></div>
+              <div class="rseg-reject" style="width:20%;"></div>
+              <div class="ruler-needle" style="left:${cPos}%;"></div>
+            </div>
+            <div class="ruler-ticks mono">
+              <span>−${(tol * 2).toFixed(0)}%</span><span>−${tol}%</span><span>0%</span><span>+${tol}%</span><span>+${(tol * 2).toFixed(0)}%</span>
+            </div>
+          </div>
+          <div class="ruler-block">
+            <div class="ruler-head">
+              <span>ESR Limit Gauge (0 → ${(maxEsr * 3).toFixed(2)} Ω)</span>
+              <span class="mono">${run.lcrUntested || esr == null ? 'UNTESTED' : `${esr} Ω (limit ${maxEsr} Ω)`}</span>
+            </div>
+            <div class="ruler-track">
+              <div class="rseg-pass" style="width:33.3%;"></div>
+              <div class="rseg-review" style="width:16.7%;"></div>
+              <div class="rseg-reject" style="width:50%;"></div>
+              <div class="ruler-needle" style="left:${ePos}%;"></div>
+            </div>
+          </div>`;
+      }
+
+      /* =====================================================================
+         BENCH TEST STATE & LIVE PREVIEW
+         ===================================================================== */
+      function setActiveDevice(type, scrollToBench = false) {
+        activeDevice = DEVICES.includes(type) ? type : 'Resistor';
+        document.querySelectorAll('.device-pick').forEach(el => {
+          el.classList.toggle('active', el.dataset.device === activeDevice);
+        });
+        document.querySelectorAll('.seg-tab').forEach(el => {
+          el.classList.toggle('active', el.dataset.device === activeDevice);
+        });
+        DEVICES.forEach(d => $(`fields-${d}`).classList.toggle('hidden', d !== activeDevice));
+        $('bench-form-title').textContent = `${activeDevice} Measurement Entry`;
+        $('live-bench-note').innerHTML = activeDevice === 'Resistor'
+          ? '<strong>Out-of-circuit testing:</strong> Desolder or lift one lead before testing to prevent parallel board paths from skewing readings.'
+          : activeDevice === 'Diode'
+            ? '<strong>Test current note:</strong> ESP32 checks use ~1–5 mA, so Vf reads slightly lower than 1 A datasheet ratings. Always verify reverse blocking.'
+            : '<strong>Discharge safety:</strong> Always discharge electrolytic capacitors before inserting into the test fixture. Low-voltage checks cannot verify full WVDC rating.';
+        syncIdModeUI();
+        updateLivePreview();
+        if (scrollToBench) $('section-bench').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function syncIdModeUI() {
+        const nextId = nextIdForType(activeDevice);
+        $('id-mode-preview').textContent = nextId;
+        const wrap = $('retest-select-wrap');
+        if (idMode === 'retest') {
+          wrap.classList.remove('hidden');
+          const sel = $('retest-id-select');
+          const matching = records.filter(r => r.type === activeDevice);
+          sel.innerHTML = matching.length
+            ? matching.map(r => `<option value="${esc(r.id)}">${esc(r.id)} — ${esc(r.label)} (${r.runs.length} runs)</option>`).join('')
+            : `<option value="">No stored ${activeDevice} IDs yet</option>`;
+          $('next-id-pill').textContent = sel.value ? `Retest: ${sel.value}` : `New: ${nextId}`;
+        } else {
+          wrap.classList.add('hidden');
+          $('next-id-pill').textContent = `ID: ${nextId}`;
+        }
+        $('next-id-pill').className = `badge ${typeBadgeClass(activeDevice)}`;
+      }
+
+      function syncResTolChips(tol) {
+        document.querySelectorAll('[data-res-tol]').forEach(c => {
+          c.classList.toggle('active', Number(c.dataset.resTol) === Number(tol));
+        });
+      }
+
+      function readFormPayload() {
+        const base = {
+          type: activeDevice,
+          label: $('in-label').value.trim() || `${activeDevice} Sample`,
+          source: $('in-source').value.trim() || 'Bench Salvage',
+          notes: $('in-notes').value.trim(),
+          mode: $('bench-mode-badge').textContent || 'Manual Entry'
+        };
+        if (activeDevice === 'Resistor') {
+          const rRaw = numOrNull($('res-meas').value);
+          const nRaw = numOrNull($('res-nom').value);
+          const rMul = Number($('res-meas-unit').value) || 1;
+          const nMul = Number($('res-nom-unit').value) || 1;
+          return {
+            ...base,
+            r: rRaw != null ? rRaw * rMul : null,
+            nominal: nRaw != null ? nRaw * nMul : null,
+            tol: numOrNull($('res-tol').value) ?? 5
+          };
+        }
+        if (activeDevice === 'Diode') {
+          return {
+            ...base,
+            vf: numOrNull($('dio-vf').value),
+            family: $('dio-family').value || 'Silicon',
+            vfMin: numOrNull($('dio-min').value) ?? 0.50,
+            vfMax: numOrNull($('dio-max').value) ?? 0.85,
+            rev: $('dio-rev').value || 'OK'
+          };
+        }
+        const untested = $('cap-untested').checked;
+        return {
+          ...base,
+          c: numOrNull($('cap-meas').value),
+          nominal: numOrNull($('cap-nom').value),
+          tol: numOrNull($('cap-tol').value) ?? 20,
+          esr: untested ? null : numOrNull($('cap-esr').value),
+          maxEsr: numOrNull($('cap-max-esr').value) ?? 0.20,
+          lcrUntested: untested
+        };
+      }
+
+      function updateLivePreview() {
+        const p = readFormPayload();
+        const ev = evaluateHealth(activeDevice, p);
+
+        const banner = $('live-verdict-banner');
+        banner.className = `verdict-banner ${!ev.ready ? '' : ev.status === 'Reuse Candidate' ? 'v-pass' : ev.status === 'Reject (Do Not Use)' ? 'v-reject' : 'v-review'}`;
+        $('live-verdict-title').textContent = ev.ready ? ev.status : 'Enter a Reading';
+        $('live-verdict-reason').textContent = ev.reason;
+        $('live-primary-read').textContent = ev.ready ? primaryReadingText(activeDevice, p) : '—';
+        $('live-status-badge').className = `badge ${!ev.ready ? '' : statusBadgeClass(ev.status)}`;
+        $('live-status-badge').textContent = !ev.ready ? 'WAITING' : statusShort(ev.status);
+
+        $('live-rulers-wrap').innerHTML = ev.ready ? buildRulersHTML(activeDevice, p) : '';
+
+        // Signature table
+        const tbody = $('live-sig-tbody');
+        if (!ev.sigs || !ev.sigs.length) {
+          tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:10px;">Enter a reading to run fault signature checks.</td></tr>';
+        } else {
+          tbody.innerHTML = ev.sigs.map(s => `
+            <tr class="${s.match ? (s.level === 'reject' ? 'sig-match-reject' : 'sig-match-review') : ''}">
+              <td style="padding:7px 10px;font-weight:600;">${esc(s.name)}</td>
+              <td class="mono" style="padding:7px 10px;color:var(--text-muted);font-size:11px;">${esc(s.rule)}</td>
+              <td style="padding:7px 10px;text-align:right;">
+                <span class="badge ${s.match ? (s.level === 'reject' ? 'badge-reject' : 'badge-review') : ''}">${s.match ? 'MATCH' : 'OK'}</span>
+              </td>
+            </tr>`).join('');
+        }
+
+        // Recommended post-test device use
+        const useInfo = getRecommendedUse(activeDevice, p, ev);
+        $('live-use-box').style.borderLeftColor = useInfo.color;
+        $('live-use-title').textContent = useInfo.title;
+        $('live-use-desc').textContent = useInfo.desc;
+      }
+
+      const PRESETS = {
+        res_ok:    { type: 'Resistor', label: '1 kΩ ±1% Metal Film', source: 'Sensor PCB', r: 999.2, rUnit: '1', nom: 1000, nUnit: '1', tol: 1 },
+        res_marg:  { type: 'Resistor', label: '1 kΩ ±5% Carbon Film', source: 'Power Strip', r: 1065, rUnit: '1', nom: 1000, nUnit: '1', tol: 5 },
+        res_drift: { type: 'Resistor', label: '10 kΩ ±5% Pull-up', source: 'Printer PSU', r: 18.4, rUnit: '1000', nom: 10, nUnit: '1000', tol: 5 },
+        res_open:  { type: 'Resistor', label: '1 kΩ Surge Burned', source: 'SMPS Primary', r: 1.5, rUnit: '1000000', nom: 1, nUnit: '1000', tol: 5 },
+        dio_si:    { type: 'Diode', label: '1N4007 Rectifier', source: 'AC Adapter', vf: 0.68, family: 'Silicon', rev: 'OK' },
+        dio_sch:   { type: 'Diode', label: 'SS14 Schottky', source: 'Buck Module', vf: 0.27, family: 'Schottky', rev: 'OK' },
+        dio_led:   { type: 'Diode', label: '5 mm Green LED', source: 'Front Panel', vf: 2.15, family: 'LED', rev: 'OK' },
+        dio_short: { type: 'Diode', label: '1N4007 Shorted', source: 'Bridge Board', vf: 0.04, family: 'Silicon', rev: 'Leaky' },
+        cap_ok:    { type: 'Capacitor', label: '1000 µF 25V Electrolytic', source: 'ATX PSU', c: 994.8, nom: 1000, tol: 20, esr: 0.068, maxEsr: 0.20, untested: false },
+        cap_esr:   { type: 'Capacitor', label: '100 µF 16V Filter Cap', source: 'Monitor SMPS', c: 99.6, nom: 100, tol: 20, esr: 1.05, maxEsr: 0.30, untested: false },
+        cap_dry:   { type: 'Capacitor', label: '100 µF 25V Dried Cap', source: 'TV Board', c: 12.4, nom: 100, tol: 20, esr: 4.50, maxEsr: 0.30, untested: false }
+      };
+
+      function applyPreset(key) {
+        const pr = PRESETS[key];
+        if (!pr) return;
+        setActiveDevice(pr.type, false);
+        $('in-label').value = pr.label;
+        $('in-source').value = pr.source;
+        $('bench-mode-badge').textContent = 'Demo Preset';
+        if (pr.type === 'Resistor') {
+          $('res-meas').value = pr.r;
+          $('res-meas-unit').value = pr.rUnit;
+          $('res-nom').value = pr.nom;
+          $('res-nom-unit').value = pr.nUnit;
+          $('res-tol').value = pr.tol;
+          syncResTolChips(pr.tol);
+        } else if (pr.type === 'Diode') {
+          $('dio-vf').value = pr.vf;
+          $('dio-family').value = pr.family;
+          $('dio-min').value = DIODE_FAMILIES[pr.family].min;
+          $('dio-max').value = DIODE_FAMILIES[pr.family].max;
+          $('dio-rev').value = pr.rev;
+        } else {
+          $('cap-meas').value = pr.c;
+          $('cap-nom').value = pr.nom;
+          $('cap-tol').value = pr.tol;
+          $('cap-esr').value = pr.esr;
+          $('cap-max-esr').value = pr.maxEsr;
+          $('cap-untested').checked = Boolean(pr.untested);
+          $('cap-esr').disabled = Boolean(pr.untested);
+        }
+        updateLivePreview();
+      }
+
+      function clearBenchForm() {
+        ['in-label', 'in-source', 'in-notes', 'res-meas', 'dio-vf', 'cap-meas', 'cap-esr'].forEach(id => { $(id).value = ''; });
+        $('cap-untested').checked = false;
+        $('cap-esr').disabled = false;
+        $('bench-mode-badge').textContent = 'Manual Entry';
+        updateLivePreview();
+      }
+
+      /* Save Measurement -> Unique ID -> Auto-Display in Old Data Viewer */
+      function handleSaveTest(e, skipScroll = false) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        const p = readFormPayload();
+        const ev = evaluateHealth(activeDevice, p);
+        if (!ev.ready) {
+          showToast('Please enter a measured value before saving.', 'warn');
+          return;
+        }
+        const run = {
+          timestamp: new Date().toISOString(),
+          ...p,
+          status: ev.status,
+          reason: ev.reason
+        };
+
+        let targetId = '';
+        if (idMode === 'retest' && $('retest-id-select').value) {
+          targetId = $('retest-id-select').value;
+          const rec = records.find(r => r.id === targetId);
+          if (rec) {
+            rec.runs.push(run);
+            if ($('in-label').value.trim()) rec.label = $('in-label').value.trim();
+            if ($('in-source').value.trim()) rec.source = $('in-source').value.trim();
+            showToast(`Added run #${rec.runs.length} to ${targetId} (${ev.status}).`, 'success');
+          }
+        } else {
+          targetId = nextIdForType(activeDevice);
+          records.unshift({
+            id: targetId,
+            type: activeDevice,
+            label: p.label,
+            source: p.source,
+            runs: [run]
+          });
+          showToast(`Saved new device ${targetId} — ${ev.status}.`, 'success');
+        }
+
+        saveRecords();
+        selectedRecordId = targetId;
+        renderAll();
+        openDetail(targetId, false);
+
+        // Automatically switch focus to show the saved record & health!
+        idMode = 'new';
+        document.querySelector('input[name="id-mode"][value="new"]').checked = true;
+        syncIdModeUI();
+        if (!skipScroll) {
+          $('section-history').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      /* =====================================================================
+         OLD DATA & HEALTH DETAIL VIEWER
+         ===================================================================== */
+      function renderKpis() {
+        const total = records.length;
+        const runs = records.reduce((s, r) => s + r.runs.length, 0);
+        let pass = 0, rev = 0, rej = 0;
+        const counts = { Resistor: 0, Diode: 0, Capacitor: 0 };
+        records.forEach(r => {
+          counts[r.type] = (counts[r.type] || 0) + 1;
+          const st = r.runs[r.runs.length - 1].status;
+          if (st === 'Reuse Candidate') pass++;
+          else if (st === 'Reject (Do Not Use)') rej++;
+          else rev++;
+        });
+        const rate = total ? Math.round((pass / total) * 100) : 0;
+        $('kpi-total').textContent = String(total);
+        $('kpi-runs').textContent = String(runs);
+        $('kpi-pass').textContent = String(pass);
+        $('kpi-rate').textContent = `${rate}% pass rate`;
+        $('kpi-review').textContent = String(rev);
+        $('kpi-reject').textContent = String(rej);
+        DEVICES.forEach(d => {
+          $(`pick-count-${d}`).textContent = `${counts[d]} stored`;
+        });
+      }
+
+      function renderHistoryTable() {
+        const q = ($('hist-search').value || '').trim().toLowerCase();
+        const tf = $('hist-type-filter').value;
+        const sf = $('hist-status-filter').value;
+
+        const filtered = records.filter(r => {
+          const last = r.runs[r.runs.length - 1];
+          if (tf !== 'ALL' && r.type !== tf) return false;
+          if (sf !== 'ALL' && last.status !== sf) return false;
+          if (q && !`${r.id} ${r.type} ${r.label} ${r.source} ${last.reason} ${last.notes || ''}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const tbody = $('history-tbody');
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="10" class="muted mono" style="text-align:center;padding:24px;">No matching stored devices found.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(r => {
+          const last = r.runs[r.runs.length - 1];
+          const isSel = r.id === selectedRecordId;
+          return `
+            <tr class="row-clickable ${isSel ? 'row-selected' : ''}" data-open-id="${esc(r.id)}">
+              <td class="mono" style="font-weight:800;color:var(--text);">${esc(r.id)}</td>
+              <td><span class="badge ${typeBadgeClass(r.type)}">${esc(r.type)}</span></td>
+              <td style="font-weight:600;">${esc(r.label)}</td>
+              <td class="dim">${esc(r.source)}</td>
+              <td class="mono" style="font-weight:700;color:${TYPE_COLOR[r.type]};">${esc(primaryReadingText(r.type, last))}</td>
+              <td class="mono muted">${esc(specText(r.type, last))}</td>
+              <td class="mono muted">${r.runs.length}</td>
+              <td><span class="badge ${statusBadgeClass(last.status)}">${statusShort(last.status)}</span></td>
+              <td class="mono muted" style="white-space:nowrap;">${esc(fmtDate(last.timestamp))}</td>
+              <td style="text-align:right;white-space:nowrap;">
+                <button type="button" class="btn btn-xs" data-act="open" data-id="${esc(r.id)}">View</button>
+                <button type="button" class="btn btn-xs btn-ghost" data-act="retest" data-id="${esc(r.id)}">Retest</button>
+              </td>
+            </tr>`;
+        }).join('');
+
+        tbody.querySelectorAll('tr[data-open-id]').forEach(tr => {
+          tr.onclick = e => {
+            if (e.target.closest('button')) return;
+            openDetail(tr.dataset.openId, false);
+          };
+        });
+        tbody.querySelectorAll('button[data-act]').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.id;
+            if (btn.dataset.act === 'open') openDetail(id, false);
+            else startRetest(id);
+          };
+        });
+      }
+
+      function renderDetailTrend(rec) {
+        const wrap = $('det-trend-wrap');
+        const runs = rec.runs;
+        const pts = runs.map((u, i) => ({ u, i, v: numericValue(rec.type, u) })).filter(p => p.v != null && p.v >= 0);
+        if (!pts.length) {
+          wrap.innerHTML = '<div class="muted mono" style="padding:28px;text-align:center;">No numeric points to plot.</div>';
+          return;
+        }
+        const vals = pts.map(p => p.v);
+        const minRaw = Math.min(...vals);
+        const maxRaw = Math.max(...vals);
+        const useLog = minRaw > 0 && maxRaw / minRaw > 25;
+        $('det-chart-scale').textContent = useLog ? 'log10 scale' : 'linear scale';
+
+        const mapV = v => useLog ? Math.log10(Math.max(0.001, v)) : v;
+        let yMin = Math.min(...vals.map(mapV));
+        let yMax = Math.max(...vals.map(mapV));
+        if (Math.abs(yMax - yMin) < 1e-6) { yMin -= 1; yMax += 1; }
+        const pad = (yMax - yMin) * 0.22;
+        yMin -= pad; yMax += pad;
+
+        const W = 540, H = 210, L = 62, R = 24, T = 20, B = 32;
+        const plotW = W - L - R, plotH = H - T - B;
+        const xAt = idx => pts.length === 1 ? L + plotW / 2 : L + (idx / (pts.length - 1)) * plotW;
+        const yAt = v => T + (1 - (mapV(v) - yMin) / (yMax - yMin)) * plotH;
+
+        const gridLines = [0, 0.5, 1].map(f => {
+          const y = T + f * plotH;
+          const rawVal = useLog ? Math.pow(10, yMax - f * (yMax - yMin)) : (yMax - f * (yMax - yMin));
+          const lbl = rec.type === 'Resistor' ? fmtOhm(rawVal) : rec.type === 'Diode' ? `${rawVal.toFixed(2)} V` : `${rawVal.toFixed(0)} µF`;
+          return `<line x1="${L}" y1="${y}" x2="${W - R}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" /><text x="${L - 8}" y="${y + 4}" text-anchor="end" fill="var(--text-muted)" font-family="monospace" font-size="10">${esc(lbl)}</text>`;
+        }).join('');
+
+        // Optional nominal reference dashed line
+        const last = runs[runs.length - 1];
+        let nomLine = '';
+        if (rec.type !== 'Diode' && last.nominal && mapV(last.nominal) >= yMin && mapV(last.nominal) <= yMax) {
+          const ny = yAt(last.nominal);
+          nomLine = `<line x1="${L}" y1="${ny}" x2="${W - R}" y2="${ny}" stroke="var(--pass)" stroke-opacity="0.5" stroke-dasharray="5 4" />`;
+        }
+
+        const strokeColor = TYPE_COLOR[rec.type];
+        const pathD = pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${xAt(idx).toFixed(1)} ${yAt(p.v).toFixed(1)}`).join(' ');
+        const nodes = pts.map((p, idx) => {
+          const cx = xAt(idx), cy = yAt(p.v);
+          const col = p.u.status === 'Reuse Candidate' ? 'var(--pass)' : p.u.status === 'Reject (Do Not Use)' ? 'var(--reject)' : 'var(--review)';
+          const shortLbl = rec.type === 'Resistor' ? fmtOhm(p.v) : rec.type === 'Diode' ? `${p.v.toFixed(2)}V` : `${p.v}`;
+          return `
+            <g>
+              <title>Run #${p.i + 1}: ${esc(primaryReadingText(rec.type, p.u))} (${esc(p.u.status)})</title>
+              <circle cx="${cx}" cy="${cy}" r="${idx === pts.length - 1 ? 6.5 : 4.5}" fill="${col}" stroke="var(--surface)" stroke-width="2" />
+              <text x="${cx}" y="${Math.max(12, cy - 10)}" text-anchor="middle" fill="var(--text)" font-family="monospace" font-size="10">${esc(shortLbl)}</text>
+              <text x="${cx}" y="${H - 10}" text-anchor="middle" fill="var(--text-muted)" font-family="monospace" font-size="10">#${p.i + 1}</text>
+            </g>`;
+        }).join('');
+
+        wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:220px;display:block;" role="img" aria-label="${esc(rec.id)} trend chart">${gridLines}${nomLine}<path d="${pathD}" fill="none" stroke="${strokeColor}" stroke-width="2.4" stroke-linejoin="round" />${nodes}</svg>`;
+      }
+
+      function openDetail(id, scrollIntoView = true) {
+        const rec = records.find(r => r.id.toUpperCase() === String(id || '').trim().toUpperCase());
+        if (!rec) {
+          showToast(`No stored component found with ID "${id}".`, 'warn');
+          return;
+        }
+        selectedRecordId = rec.id;
+        const last = rec.runs[rec.runs.length - 1];
+        const prev = rec.runs.length > 1 ? rec.runs[rec.runs.length - 2] : null;
+        const ev = evaluateHealth(rec.type, last);
+
+        $('detail-card').classList.remove('hidden');
+        $('det-id').textContent = rec.id;
+        $('det-type-badge').className = `badge ${typeBadgeClass(rec.type)}`;
+        $('det-type-badge').textContent = rec.type;
+        $('det-status-badge').className = `badge ${statusBadgeClass(last.status)}`;
+        $('det-status-badge').textContent = last.status;
+        $('det-label').textContent = rec.label;
+        $('det-meta-line').textContent = `Source: ${rec.source}  ·  First Tested: ${fmtDate(rec.runs[0].timestamp)}  ·  Latest: ${fmtDate(last.timestamp)}  ·  Mode: ${last.mode || 'Manual'}`;
+
+        // Change vs previous run
+        let changeTxt = 'First run';
+        if (prev) {
+          const v1 = numericValue(rec.type, last);
+          const v0 = numericValue(rec.type, prev);
+          if (v1 != null && v0 != null && v0 !== 0) {
+            const pct = ((v1 - v0) / v0) * 100;
+            changeTxt = `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}% vs #${rec.runs.length - 1}`;
+          }
+        }
+        const extraMetric = rec.type === 'Capacitor'
+          ? { l: 'Lab LCR ESR', v: last.lcrUntested ? 'Untested' : (last.esr != null ? `${last.esr} Ω` : '—'), s: `Limit ≤ ${last.maxEsr ?? 0.20} Ω` }
+          : rec.type === 'Diode'
+            ? { l: 'Reverse Check', v: last.rev || 'Untested', s: `Family: ${last.family || 'Silicon'}` }
+            : { l: 'Tolerance Band', v: `±${last.tol ?? 5}%`, s: last.nominal ? `Nom: ${fmtOhm(last.nominal)}` : 'No nominal' };
+
+        $('det-metrics-grid').innerHTML = `
+          <div class="metric-tile">
+            <div class="m-label">Latest Reading</div>
+            <div class="m-val mono" style="color:${TYPE_COLOR[rec.type]};">${esc(primaryReadingText(rec.type, last))}</div>
+            <div class="m-sub mono">${esc(changeTxt)}</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">Target Specification</div>
+            <div class="m-val mono" style="font-size:15px;">${esc(specText(rec.type, last))}</div>
+            <div class="m-sub">${esc(last.reason)}</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">${esc(extraMetric.l)}</div>
+            <div class="m-val mono" style="font-size:15px;">${esc(extraMetric.v)}</div>
+            <div class="m-sub mono">${esc(extraMetric.s)}</div>
+          </div>`;
+
+        // Health ruler for stored latest test
+        $('det-rulers-wrap').innerHTML = buildRulersHTML(rec.type, last);
+
+        // Recommended post-test use for stored device
+        const useInfo = getRecommendedUse(rec.type, last, ev);
+        $('det-use-box').style.borderLeftColor = useInfo.color;
+        $('det-use-title').textContent = useInfo.title;
+        $('det-use-desc').textContent = useInfo.desc;
+
+        // Trend chart & run list (newest first)
+        renderDetailTrend(rec);
+        $('det-runs-count').textContent = `${rec.runs.length} run${rec.runs.length === 1 ? '' : 's'}`;
+        $('det-runs-list').innerHTML = rec.runs.slice().reverse().map((u, idx) => {
+          const runNum = rec.runs.length - idx;
+          const esrBit = rec.type === 'Capacitor' ? ` · ESR: ${u.lcrUntested ? 'Untested' : (u.esr != null ? `${u.esr} Ω` : '—')}` : '';
+          return `
+            <div class="run-item" style="border-left-color:${TYPE_COLOR[rec.type]};">
+              <div class="run-item-top">
+                <span><strong class="mono">Run #${runNum}</strong> · <strong class="mono" style="color:${TYPE_COLOR[rec.type]};">${esc(primaryReadingText(rec.type, u))}</strong><span class="mono muted">${esc(esrBit)}</span></span>
+                <span class="badge ${statusBadgeClass(u.status)}">${statusShort(u.status)}</span>
+              </div>
+              <div class="dim">${esc(u.reason)}${u.notes ? ` — <em>${esc(u.notes)}</em>` : ''}</div>
+              <div class="mono muted" style="font-size:10.5px;">${esc(fmtDate(u.timestamp))} · ${esc(u.mode || 'Manual')}</div>
+            </div>`;
+        }).join('');
+
+        renderHistoryTable();
+        if (scrollIntoView) $('detail-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function startRetest(id) {
+        const rec = records.find(r => r.id === id);
+        if (!rec) return;
+        const last = rec.runs[rec.runs.length - 1];
+        setActiveDevice(rec.type, false);
+        idMode = 'retest';
+        document.querySelector('input[name="id-mode"][value="retest"]').checked = true;
+        syncIdModeUI();
+        $('retest-id-select').value = rec.id;
+        $('next-id-pill').textContent = `Retest: ${rec.id}`;
+        $('in-label').value = rec.label;
+        $('in-source').value = rec.source;
+        if (rec.type === 'Resistor') {
+          $('res-nom').value = last.nominal ?? 1000;
+          $('res-nom-unit').value = '1';
+          $('res-tol').value = last.tol ?? 5;
+          syncResTolChips(last.tol ?? 5);
+        } else if (rec.type === 'Diode') {
+          const fam = last.family || 'Silicon';
+          $('dio-family').value = fam;
+          $('dio-min').value = last.vfMin ?? DIODE_FAMILIES[fam].min;
+          $('dio-max').value = last.vfMax ?? DIODE_FAMILIES[fam].max;
+          $('dio-rev').value = last.rev || 'OK';
+        } else {
+          $('cap-nom').value = last.nominal ?? 1000;
+          $('cap-tol').value = last.tol ?? 20;
+          $('cap-max-esr').value = last.maxEsr ?? 0.20;
+        }
+        $('section-bench').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast(`Ready to append a new measurement to ${rec.id}.`, 'info');
+      }
+
+      /* =====================================================================
+         ESP32 WEB SERIAL BRIDGE (JSON / CSV / OLED TEXT + AUTO-SAVE)
+         ===================================================================== */
+      function appendSerialLog(line) {
+        const el = $('serial-log');
+        if (!el) return;
+        el.textContent += `\n${new Date().toLocaleTimeString()} > ${line}`;
+        el.scrollTop = el.scrollHeight;
+      }
+
+      function parseSerialLine(raw, fromHardware = false) {
+        const line = String(raw || '').trim();
+        if (!line) return;
+        appendSerialLog(line);
+        let parsed = false;
+        let detectedType = null;
+        try {
+          const payloadText = line.replace(/^CDNA:\s*/i, '').trim();
+          if (payloadText.startsWith('{')) {
+            const obj = JSON.parse(payloadText);
+            const isCombinedHardwarePacket = String(obj.type || '').toUpperCase() === 'COMPONENT_TEST'
+              || Object.prototype.hasOwnProperty.call(obj, 'resistance_ohm')
+              || Object.prototype.hasOwnProperty.call(obj, 'capacitance_uF')
+              || Object.prototype.hasOwnProperty.call(obj, 'diode_forward_voltage_V');
+
+            if (isCombinedHardwarePacket) {
+              // The ESP32 tests all three channels in one cycle. The operator chooses
+              // which channel is being logged with the active Resistor/Diode/Capacitor tab.
+              detectedType = activeDevice;
+              setActiveDevice(detectedType, false);
+              if (detectedType === 'Resistor') {
+                const value = numOrNull(obj.resistance_ohm ?? obj.R ?? obj.r);
+                if (value == null || value < 0) {
+                  showToast('ESP32 did not return a valid resistance reading.', 'warn');
+                  return;
+                }
+                $('res-meas').value = value;
+                $('res-meas-unit').value = '1';
+                $('res-nom').value = numOrNull(obj.nominal_resistance_ohm) ?? 15000;
+                $('res-nom-unit').value = '1';
+                $('res-tol').value = numOrNull(obj.resistance_tolerance_percent) ?? 5;
+                syncResTolChips($('res-tol').value);
+              } else if (detectedType === 'Capacitor') {
+                const value = numOrNull(obj.capacitance_uF ?? obj.C ?? obj.c);
+                if (value == null || value < 0) {
+                  showToast('ESP32 did not return a valid capacitance reading.', 'warn');
+                  return;
+                }
+                $('cap-meas').value = value;
+                $('cap-nom').value = numOrNull(obj.nominal_capacitance_uF) ?? 10;
+                $('cap-tol').value = numOrNull(obj.capacitance_tolerance_percent) ?? 20;
+                // This ESP32 sketch measures capacitance, not ESR. Do not invent ESR data.
+                $('cap-untested').checked = true;
+                $('cap-esr').disabled = true;
+                $('cap-esr').value = '';
+              } else {
+                const value = numOrNull(obj.diode_forward_voltage_V ?? obj.Vf ?? obj.vf ?? obj.D);
+                if (value == null || value < 0) {
+                  showToast('ESP32 did not return a valid diode forward-voltage reading.', 'warn');
+                  return;
+                }
+                $('dio-vf').value = value;
+                $('dio-family').value = 'Silicon';
+                $('dio-min').value = DIODE_FAMILIES.Silicon.min;
+                $('dio-max').value = DIODE_FAMILIES.Silicon.max;
+                // This sketch does not perform a reverse-blocking test.
+                $('dio-rev').value = 'Untested';
+              }
+              parsed = true;
+              $('bench-mode-badge').textContent = 'Hardware (ESP32)';
+            } else {
+              const cVal = numOrNull(obj.C ?? obj.c);
+              const rVal = numOrNull(obj.R ?? obj.r);
+              const vfVal = numOrNull(obj.Vf ?? obj.vf ?? obj.D ?? obj.d);
+              const esrVal = numOrNull(obj.ESR ?? obj.esr);
+              const nomVal = numOrNull(obj.nominal ?? obj.nom);
+              const tolVal = numOrNull(obj.tol);
+
+              detectedType = DEVICES.includes(obj.type) ? obj.type : null;
+              if (!detectedType) {
+                if (cVal != null) detectedType = 'Capacitor';
+                else if (vfVal != null) detectedType = 'Diode';
+                else if (rVal != null) detectedType = 'Resistor';
+              }
+              if (!detectedType) return;
+              setActiveDevice(detectedType, false);
+              if (obj.label) $('in-label').value = String(obj.label);
+              if (obj.source) $('in-source').value = String(obj.source);
+
+              if (detectedType === 'Resistor') {
+                if (rVal != null && rVal >= 0) { $('res-meas').value = rVal; $('res-meas-unit').value = '1'; parsed = true; }
+                if (nomVal != null) { $('res-nom').value = nomVal; $('res-nom-unit').value = '1'; }
+                if (tolVal != null) { $('res-tol').value = tolVal; syncResTolChips(tolVal); }
+              } else if (detectedType === 'Diode') {
+                if (vfVal != null && vfVal >= 0) { $('dio-vf').value = vfVal; parsed = true; }
+                if (obj.family && DIODE_FAMILIES[obj.family]) {
+                  $('dio-family').value = obj.family;
+                  $('dio-min').value = DIODE_FAMILIES[obj.family].min;
+                  $('dio-max').value = DIODE_FAMILIES[obj.family].max;
+                }
+                if (obj.rev === 'OK' || obj.rev === 'Untested' || obj.rev === 'Leaky') $('dio-rev').value = obj.rev;
+              } else {
+                if (cVal != null && cVal >= 0) { $('cap-meas').value = cVal; parsed = true; }
+                if (nomVal != null) $('cap-nom').value = nomVal;
+                if (tolVal != null) $('cap-tol').value = tolVal;
+                if (esrVal != null) { $('cap-untested').checked = false; $('cap-esr').disabled = false; $('cap-esr').value = esrVal; }
+              }
+              if (parsed) $('bench-mode-badge').textContent = fromHardware ? 'Hardware (ESP32)' : 'ESP32 Serial';
+            }
+          } else if (line.includes(',')) {
+            const parts = line.split(',').map(s => s.trim());
+            const key = parts[0].toUpperCase();
+            const value = parseFloat(parts[1]);
+            const third = parts[2] != null ? parseFloat(parts[2]) : null;
+            if (Number.isFinite(value) && value >= 0) {
+              if (key === 'R') { detectedType = 'Resistor'; setActiveDevice('Resistor', false); $('res-meas').value = value; $('res-meas-unit').value = '1'; parsed = true; }
+              else if (key === 'VF' || key === 'D') { detectedType = 'Diode'; setActiveDevice('Diode', false); $('dio-vf').value = value; parsed = true; }
+              else if (key === 'C') {
+                detectedType = 'Capacitor'; setActiveDevice('Capacitor', false); $('cap-meas').value = value;
+                if (Number.isFinite(third)) { $('cap-untested').checked = false; $('cap-esr').disabled = false; $('cap-esr').value = third; }
+                parsed = true;
+              }
+              if (parsed) $('bench-mode-badge').textContent = fromHardware ? 'Hardware (ESP32 CSV)' : 'ESP32 CSV';
+            }
+          } else {
+            const kv = /^(R|C|VF|D|ESR)\s*[:=]\s*([0-9]*\.?[0-9]+)\s*(MΩ|Mohm|kΩ|kohm|Ω|ohm|µF|uF|V)?$/i.exec(line);
+            if (kv) {
+              const key = kv[1].toUpperCase();
+              let value = parseFloat(kv[2]);
+              const unit = kv[3] || '';
+              if (key === 'R') {
+                if (unit[0] === 'M') value *= 1e6;
+                else if (unit.toLowerCase().startsWith('k')) value *= 1e3;
+                detectedType = 'Resistor'; setActiveDevice('Resistor', false);
+                $('res-meas').value = value; $('res-meas-unit').value = '1'; parsed = true;
+              } else if (key === 'C') {
+                detectedType = 'Capacitor'; setActiveDevice('Capacitor', false); $('cap-meas').value = value; parsed = true;
+              } else if (key === 'VF' || key === 'D') {
+                detectedType = 'Diode'; setActiveDevice('Diode', false); $('dio-vf').value = value; parsed = true;
+              } else if (key === 'ESR') {
+                setActiveDevice('Capacitor', false); $('cap-untested').checked = false;
+                $('cap-esr').disabled = false; $('cap-esr').value = value; updateLivePreview(); return;
+              }
+              if (parsed) $('bench-mode-badge').textContent = fromHardware ? 'Hardware (ESP32)' : 'ESP32 Serial';
+            }
+          }
+
+          if (parsed && detectedType) {
+            updateLivePreview();
+            if ($('serial-auto-save') && $('serial-auto-save').checked) {
+              handleSaveTest(null, true);
+            } else {
+              showToast(`Loaded ${detectedType} reading from ${fromHardware ? 'ESP32 hardware' : 'serial packet'}.`, 'success');
+            }
+          }
+        } catch (err) {
+          appendSerialLog(`Parse error: ${err.message}`);
+        }
+      }
+
+      async function disconnectEsp32Serial(silent = false) {
+        serialKeepReading = false;
+        try { if (serialReader) await serialReader.cancel(); } catch (e) { /* ignore */ }
+        try { if (serialReadableClosed) await serialReadableClosed.catch(() => {}); } catch (e) { /* ignore */ }
+        try { if (serialPort) await serialPort.close(); } catch (e) { /* ignore */ }
+        serialPort = null;
+        serialReader = null;
+        serialReadableClosed = null;
+        $('esp-dot').classList.remove('connected');
+        $('esp-btn-text').textContent = 'Connect ESP32';
+        if (!silent) showToast('Disconnected ESP32.', 'info');
+      }
+
+      async function toggleEsp32Serial() {
+        if (serialPort) {
+          await disconnectEsp32Serial(false);
+          return;
+        }
+        if (!('serial' in navigator)) {
+          showToast('Web Serial requires Chrome or Edge over HTTPS / localhost. Use manual entry or Inject Packet meanwhile.', 'warn');
+          $('serial-panel').classList.remove('hidden');
+          return;
+        }
+        try {
+          serialPort = await navigator.serial.requestPort();
+          await serialPort.open({ baudRate: 115200 });
+          serialKeepReading = true;
+          $('esp-dot').classList.add('connected');
+          $('esp-btn-text').textContent = 'ESP32 Connected';
+          $('serial-panel').classList.remove('hidden');
+          showToast('ESP32 connected at 115200 baud. Waiting for hardware readings...', 'success');
+
+          const decoder = new TextDecoderStream();
+          serialReadableClosed = serialPort.readable.pipeTo(decoder.writable);
+          serialReader = decoder.readable.getReader();
+          let buf = '';
+          while (serialKeepReading) {
+            const { value, done } = await serialReader.read();
+            if (done) break;
+            buf += value;
+            const lines = buf.split(/\r?\n/);
+            buf = lines.pop() || '';
+            lines.forEach(line => parseSerialLine(line, true));
+          }
+        } catch (err) {
+          await disconnectEsp32Serial(true);
+          if (err.name !== 'NotFoundError') showToast(`Serial error: ${err.message}`, 'error');
+        }
+      }
+
+      /* =====================================================================
+         ESR VALIDATION LAB
+         ===================================================================== */
+      function updateEsrLab() {
+        const irms = Math.max(0, numOrNull($('exp-i').value) ?? 1.5);
+        const esrA = Math.max(0.001, numOrNull($('exp-esr-a').value) ?? 0.10);
+        const esrB = Math.max(0.001, numOrNull($('exp-esr-b').value) ?? 1.00);
+        const lA = irms * irms * esrA;
+        const lB = irms * irms * esrB;
+        const maxL = Math.max(lA, lB, 0.001);
+        $('exp-loss-a').textContent = `${lA.toFixed(3)} W`;
+        $('exp-loss-b').textContent = `${lB.toFixed(3)} W`;
+        $('exp-drop-a').textContent = `${(irms * esrA).toFixed(2)} V`;
+        $('exp-drop-b').textContent = `${(irms * esrB).toFixed(2)} V`;
+        $('exp-bar-a').style.width = `${Math.max(4, (lA / maxL) * 100)}%`;
+        $('exp-bar-b').style.width = `${Math.max(4, (lB / maxL) * 100)}%`;
+        $('exp-ratio-pill').textContent = `${(lB / lA).toFixed(1)}× more heat in Cap B`;
+      }
+
+      /* =====================================================================
+         CSV / JSON EXPORT & IMPORT
+         ===================================================================== */
+      function downloadFile(content, mime, filename) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportCSV() {
+        const cell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const rows = [['UniqueID', 'Device', 'Label', 'Source', 'Run', 'Timestamp', 'Mode', 'Measured', 'Spec', 'ESR_Ohm', 'HealthStatus', 'RecommendedUse', 'Reason', 'Notes'].join(',')];
+        records.forEach(r => r.runs.forEach((u, i) => {
+          const ev = evaluateHealth(r.type, u);
+          const useInfo = getRecommendedUse(r.type, u, ev);
+          rows.push([
+            r.id, r.type, r.label, r.source, i + 1, u.timestamp, u.mode || 'Manual',
+            primaryReadingText(r.type, u), specText(r.type, u),
+            r.type === 'Capacitor' ? (u.lcrUntested ? 'Untested' : (u.esr ?? '')) : '',
+            u.status, useInfo.title, u.reason, u.notes || ''
+          ].map(cell).join(','));
+        }));
+        downloadFile(rows.join('\n'), 'text/csv;charset=utf-8', 'componentdna-history.csv');
+        showToast('Exported componentdna-history.csv', 'success');
+      }
+
+      /* =====================================================================
+         THEME & FULL RENDER
+         ===================================================================== */
+      function applyTheme(mode) {
+        document.documentElement.setAttribute('data-theme', mode);
+        $('theme-toggle-btn').textContent = mode === 'dark' ? '☀ Light' : '☾ Dark';
+        try { localStorage.setItem(THEME_KEY, mode); } catch (e) { /* ignore */ }
+      }
+
+      function initTheme() {
+        let saved = null;
+        try { saved = localStorage.getItem(THEME_KEY); } catch (e) { /* ignore */ }
+        if (saved === 'dark' || saved === 'light') {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          applyTheme(prefersDark ? 'dark' : 'light');
+        }
+      }
+
+      function renderAll() {
+        renderKpis();
+        renderHistoryTable();
+        syncIdModeUI();
+        updateLivePreview();
+      }
+
+      /* =====================================================================
+         BOOTSTRAP & EVENT BINDINGS
+         ===================================================================== */
+      async function initApp() {
+        initTheme();
+        await loadRecords();
+
+        // Theme toggle
+        $('theme-toggle-btn').onclick = () => {
+          const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+          applyTheme(cur === 'dark' ? 'light' : 'dark');
+        };
+
+        // Top ID Lookup Search
+        $('lookup-form').onsubmit = e => {
+          e.preventDefault();
+          const q = $('lookup-input').value.trim();
+          if (!q) return;
+          openDetail(q, true);
+        };
+
+        // Hero device selector cards & segmented tabs
+        document.querySelectorAll('.device-pick').forEach(btn => {
+          btn.onclick = () => setActiveDevice(btn.dataset.device, true);
+        });
+        document.querySelectorAll('.seg-tab').forEach(btn => {
+          btn.onclick = () => setActiveDevice(btn.dataset.device, false);
+        });
+
+        // Unique ID mode radios
+        document.querySelectorAll('input[name="id-mode"]').forEach(radio => {
+          radio.onchange = () => { idMode = radio.value; syncIdModeUI(); };
+        });
+        $('retest-id-select').onchange = () => {
+          const val = $('retest-id-select').value;
+          if (val) $('next-id-pill').textContent = `Retest: ${val}`;
+        };
+
+        // Resistor tolerance quick chips & demo presets
+        document.querySelectorAll('[data-res-tol]').forEach(c => {
+          c.onclick = () => {
+            $('res-tol').value = c.dataset.resTol;
+            syncResTolChips(c.dataset.resTol);
+            updateLivePreview();
+          };
+        });
+        document.querySelectorAll('[data-preset]').forEach(c => {
+          c.onclick = () => applyPreset(c.dataset.preset);
+        });
+
+        // Diode family window auto-fill
+        $('dio-family').onchange = () => {
+          const fam = $('dio-family').value;
+          if (DIODE_FAMILIES[fam]) {
+            $('dio-min').value = DIODE_FAMILIES[fam].min;
+            $('dio-max').value = DIODE_FAMILIES[fam].max;
+          }
+          updateLivePreview();
+        };
+
+        // Capacitor LCR untested toggle
+        $('cap-untested').onchange = () => {
+          $('cap-esr').disabled = $('cap-untested').checked;
+          updateLivePreview();
+        };
+
+        // Live preview input listeners
+        [
+          'res-meas', 'res-meas-unit', 'res-nom', 'res-nom-unit', 'res-tol',
+          'dio-vf', 'dio-min', 'dio-max', 'dio-rev',
+          'cap-meas', 'cap-nom', 'cap-tol', 'cap-esr', 'cap-max-esr'
+        ].forEach(id => {
+          const el = $(id);
+          if (!el) return;
+          el.addEventListener('input', () => {
+            if (id === 'res-tol') syncResTolChips(el.value);
+            updateLivePreview();
+          });
+          el.addEventListener('change', updateLivePreview);
+        });
+
+        // Form save & clear
+        $('bench-form').onsubmit = e => handleSaveTest(e, false);
+        $('btn-clear-form').onclick = clearBenchForm;
+
+        // ESP32 bridge
+        $('esp-connect-btn').onclick = toggleEsp32Serial;
+        if ('serial' in navigator && typeof navigator.serial.addEventListener === 'function') {
+          navigator.serial.addEventListener('disconnect', e => {
+            if (serialPort && e.port === serialPort) {
+              disconnectEsp32Serial(true);
+              showToast('ESP32 USB disconnected.', 'warn');
+            }
+          });
+        }
+        $('btn-toggle-serial').onclick = () => $('serial-panel').classList.toggle('hidden');
+        $('btn-inject-packet').onclick = () => parseSerialLine($('sim-packet-input').value, false);
+        $('btn-clear-serial').onclick = () => { $('serial-log').textContent = 'Serial monitor cleared.'; };
+        $('btn-arduino-modal').onclick = () => {
+          const snippet = `// Inside ESP32 loop() at 115200 baud\nSerial.println("{\\"type\\":\\"Resistor\\",\\"R\\":998.6,\\"nominal\\":1000,\\"tol\\":5}");\nSerial.println("{\\"type\\":\\"Diode\\",\\"Vf\\":0.68,\\"family\\":\\"Silicon\\",\\"rev\\":\\"OK\\"}");\nSerial.println("{\\"type\\":\\"Capacitor\\",\\"C\\":994.8,\\"nominal\\":1000,\\"tol\\":20,\\"ESR\\":0.068}");`;
+          openModal({
+            title: 'ESP32 Serial JSON Format',
+            html: `<p style="margin:0 0 10px;">Print one JSON line per reading over USB Serial (<code class="mono">115200 baud</code>):</p><pre class="serial-log" style="color:#e2e8f0;max-height:200px;">${esc(snippet)}</pre><p style="margin:10px 0 0;font-size:12.5px;">Also accepts short CSV (<code class="mono">R,998.6</code> · <code class="mono">VF,0.68</code> · <code class="mono">C,994.8,0.068</code>) and OLED lines (<code class="mono">R : 1.00 kΩ</code> · <code class="mono">C: 99.2 uF</code> · <code class="mono">Vf = 0.68 V</code>). Check <strong>Auto-save incoming hardware readings</strong> in the Serial Monitor to log every test automatically with a Unique ID.</p>`,
+            buttons: [
+              { label: 'Copy Code', cls: 'btn-sm', onClick: () => { copyText(snippet, 'Copied ESP32 snippet.'); return false; } },
+              { label: 'Close', cls: 'btn-sm btn-primary' }
+            ]
+          });
+        };
+
+        // Detail panel buttons
+        $('det-retest-btn').onclick = () => { if (selectedRecordId) startRetest(selectedRecordId); };
+        $('det-print-btn').onclick = () => window.print();
+        $('det-close-btn').onclick = () => {
+          selectedRecordId = null;
+          $('detail-card').classList.add('hidden');
+          renderHistoryTable();
+        };
+        $('det-delete-btn').onclick = () => {
+          if (!selectedRecordId) return;
+          const id = selectedRecordId;
+          const rec = records.find(r => r.id === id);
+          if (!rec) return;
+          openModal({
+            title: `Delete ${id}?`,
+            html: `Permanently delete <strong>${esc(rec.label)}</strong> and all ${rec.runs.length} test run(s) from this website?`,
+            buttons: [
+              { label: 'Cancel', cls: 'btn-sm btn-ghost' },
+              { label: 'Delete Device', cls: 'btn-sm btn-danger', onClick: () => {
+                records = records.filter(x => x.id !== id);
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (err) { /* optional cache */ }
+                fetch(`/api/records/${encodeURIComponent(id)}`, { method: 'DELETE' })
+                  .then(response => { if (!response.ok) throw new Error(`API returned ${response.status}`); })
+                  .catch(err => showToast(`Could not delete ${id} from SQLite: ${err.message}`, 'error'));
+                selectedRecordId = null;
+                $('detail-card').classList.add('hidden');
+                renderAll();
+                showToast(`Deleted ${id}.`, 'info');
+              }}
+            ]
+          });
+        };
+
+        // History filters & backup
+        $('hist-search').addEventListener('input', renderHistoryTable);
+        $('hist-type-filter').onchange = renderHistoryTable;
+        $('hist-status-filter').onchange = renderHistoryTable;
+        $('btn-export-csv').onclick = exportCSV;
+        $('btn-export-json').onclick = () => {
+          downloadFile(JSON.stringify(records, null, 2), 'application/json', 'componentdna-history.json');
+          showToast('Exported componentdna-history.json', 'success');
+        };
+        $('btn-import-json').onclick = () => $('import-json-input').click();
+        $('import-json-input').onchange = e => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const cleaned = sanitizeRecords(JSON.parse(String(reader.result)));
+              if (!cleaned.length) throw new Error('No valid Resistor/Diode/Capacitor records found.');
+              records = cleaned;
+              saveRecords(true);
+              selectedRecordId = records[0].id;
+              renderAll();
+              openDetail(selectedRecordId, false);
+              showToast(`Imported ${records.length} stored devices.`, 'success');
+            } catch (err) {
+              showToast(`Import failed: ${err.message}`, 'error');
+            }
+          };
+          reader.readAsText(f);
+        };
+        $('btn-reset-demo').onclick = () => openModal({
+          title: 'Reset Demo Records?',
+          html: 'Restore the 9 sample Resistor, Diode, and Capacitor records (with multi-run history)?',
+          buttons: [
+            { label: 'Cancel', cls: 'btn-sm btn-ghost' },
+            { label: 'Reset Demo', cls: 'btn-sm btn-danger', onClick: () => {
+              records = getSeedRecords();
+              saveRecords(true);
+              selectedRecordId = records[0].id;
+              renderAll();
+              openDetail(selectedRecordId, false);
+              showToast('Demo records restored.', 'info');
+            }}
+          ]
+        });
+
+        // ESR Validation Lab
+        ['exp-c', 'exp-i', 'exp-esr-a', 'exp-esr-b'].forEach(id => {
+          $(id).addEventListener('input', updateEsrLab);
+        });
+
+        // Modal dismissal
+        $('modal-close-x').onclick = closeModal;
+        $('modal-backdrop').onclick = e => { if (e.target.id === 'modal-backdrop') closeModal(); };
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+        // Initial render + pre-open the first record so Old Data & Health shows immediately
+        setActiveDevice('Resistor', false);
+        updateEsrLab();
+        renderAll();
+        if (records.length) openDetail(records[0].id, false);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => initApp().catch(err => showToast(`Startup error: ${err.message}`, 'error')));
+      } else {
+        initApp().catch(err => showToast(`Startup error: ${err.message}`, 'error'));
+      }
+    })();
+  </script>
+</body>
+</html>

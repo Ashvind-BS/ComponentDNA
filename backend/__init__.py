@@ -1,0 +1,1 @@
+"""ComponentDNA application package."""

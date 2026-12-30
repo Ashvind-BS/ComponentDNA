@@ -1,0 +1,1 @@
+The SQLite database is created automatically on first run.
