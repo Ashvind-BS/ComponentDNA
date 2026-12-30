@@ -1,36 +1,130 @@
 # ComponentDNA
 
-**ESP32-based electronic component screening and digital inventory system.**
+### ESP32-Based Electronic Component Screening & Digital Inventory Management System
 
-ComponentDNA combines an ESP32 measurement interface, a Flask REST API, an SQLite database and a browser dashboard to record component measurements and maintain test history.
+<p align="center">
+  <strong>Bringing electronic component testing, measurement records and digital traceability into one platform.</strong>
+</p>
 
-> **Project status:** This repository contains the software and firmware prototype. Measurement accuracy and hardware safety depend on the actual test fixture, component values, calibration and wiring. Treat results as preliminary screening, not certified component qualification.
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32"/>
+  <img src="https://img.shields.io/badge/Backend-Python%20%7C%20Flask-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python Flask"/>
+  <img src="https://img.shields.io/badge/Database-SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite"/>
+  <img src="https://img.shields.io/badge/Interface-Web%20Dashboard-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Web Dashboard"/>
+</p>
 
-## Features
+---
 
-- Dashboard for component records and test history.
-- Unique component IDs and repeat-test records.
-- Resistor, diode and capacitor measurement workflows.
-- Preliminary PASS/review/reject-style screening based on configured thresholds.
-- Flask backend with SQLite persistence.
-- ESP32 serial measurement packets.
-- CSV/JSON data export and import features in the web interface.
-- Optional Python serial bridge.
+## Overview
 
-## Repository structure
+**ComponentDNA** is an ESP32-based electronic component screening and digital inventory management project designed to bring component measurements, identification and test-history management together in a single platform.
+
+Traditional component testing and record keeping can involve separate instruments, manual observations and disconnected spreadsheets. ComponentDNA explores a more integrated approach by combining an embedded measurement interface with a web-based dashboard and a local database.
+
+The system connects:
+
+- **ESP32:** Embedded hardware interface for component measurement and serial communication.
+- **Web Dashboard:** Browser-based interface for component records, test workflows and measurement history.
+- **Flask Backend:** Handles application logic and REST API communication.
+- **SQLite Database:** Stores component information and test records.
+
+The objective is to make preliminary component screening and test-record management more organized, accessible and traceable.
+
+## Project Highlights
+
+| Feature | Description |
+|---|---|
+| Component identification | Unique IDs for component records |
+| Measurement workflows | Resistor, diode and capacitor screening |
+| Digital dashboard | Centralized component and test-history view |
+| Embedded integration | ESP32 serial measurement communication |
+| Backend | Python Flask REST API |
+| Data storage | SQLite database |
+| Data management | CSV/JSON import and export |
+| Serial connectivity | Browser Web Serial and optional Python bridge |
+
+## Hardware Prototype
+
+The project was developed around an ESP32 development board and a breadboard-based electronic testing setup.
+
+### Prototype Gallery
+
+**ESP32 and electronic component testing setup**
+
+![ComponentDNA Hardware Prototype 1](assets/hardware/WhatsApp%20Image%202026-12-30%20at%2011.42.08%20PM.jpeg)
+
+**Hardware testing arrangement**
+
+![ComponentDNA Hardware Prototype 2](assets/hardware/WhatsApp%20Image%202026-12-30%20at%2011.42.10%20PM.jpeg)
+
+*Photographs document the prototype setup. They should not be interpreted as proof of calibrated measurement accuracy.*
+
+## System Architecture
+
+ComponentDNA uses a layered architecture to connect the embedded hardware, application interface and data storage.
+
+```mermaid
+flowchart TD
+    A[Electronic Component] --> B[ESP32 Measurement Interface]
+    B --> C[Serial Communication]
+    C --> D[Web Dashboard / Python Serial Bridge]
+    D --> E[Flask REST API]
+    E --> F[SQLite Database]
+    F --> G[Component Records]
+    F --> H[Test History]
+    E --> I[Dashboard Updates]
+```
+
+### How It Works
+
+1. A component is selected for preliminary screening.
+2. The ESP32-based measurement interface handles the configured measurement process.
+3. Measurement information is communicated through serial data.
+4. The web application receives and processes the information.
+5. The Flask backend handles application requests and database operations.
+6. Component details and test records are stored in SQLite.
+7. The dashboard presents the available component information and test history.
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Embedded hardware | ESP32 |
+| Firmware | Embedded C/C++, Arduino-compatible firmware, PlatformIO |
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Python, Flask |
+| Database | SQLite |
+| Communication | Serial, Web Serial API |
+| Optional integration | Python, PySerial |
+| Development environment | Visual Studio Code |
+
+## Repository Structure
 
 ```text
 ComponentDNA/
+│
 ├── backend/
 │   ├── __init__.py
 │   ├── app.py
 │   └── database.py
+│
 ├── database/
 │   └── README.txt
+│
+├── docs/
+│   └── CircuitX26-Participation-Certificate-B-S-Ashvind.pdf
+│
+├── assets/
+│   └── hardware/
+│       ├── WhatsApp Image 2026-12-30 at 11.42.08 PM.jpeg
+│       └── WhatsApp Image 2026-12-30 at 11.42.10 PM.jpeg
+│
 ├── esp32/
 │   └── componentdna/
 │       ├── platformio.ini
-│       └── src/main.cpp
+│       └── src/
+│           └── main.cpp
+│
 ├── .gitignore
 ├── componentdna.ino
 ├── index.html
@@ -40,83 +134,218 @@ ComponentDNA/
 └── serial_reader.py
 ```
 
-## Requirements
+## Getting Started
 
-- Windows 10/11 (the included `run.bat` is for Windows)
-- Python 3.10 or newer
-- A modern Chromium-based browser such as Chrome or Edge for Web Serial
-- ESP32 development board for hardware testing
-- PlatformIO for building/uploading the ESP32 firmware (optional if using Arduino IDE with the standalone sketch)
+### Prerequisites
 
-## Run the web application
+Before running the project, ensure you have:
 
-1. Clone or download this repository.
-2. Open the repository folder in VS Code or a terminal.
-3. Run `run.bat` on Windows.
-4. On first launch, the script creates `.venv` and installs the Flask dependency.
-5. Open `http://127.0.0.1:5000` if the browser does not open automatically.
-6. Keep the terminal open while using the application. Press `Ctrl+C` to stop the server.
+- Windows 10 or Windows 11.
+- Python 3.10 or newer.
+- Visual Studio Code (recommended).
+- Google Chrome or Microsoft Edge for Web Serial functionality.
+- ESP32 development board for hardware integration.
+- PlatformIO extension or Arduino IDE for firmware development.
 
-Do not open `index.html` directly. The Flask server must serve it so the frontend can call the `/api/...` endpoints.
+### 1. Clone the Repository
 
-### Manual startup
+```bash
+git clone https://github.com/Ashvind-BS/ComponentDNA.git
+```
+
+Navigate into the project directory:
+
+```bash
+cd ComponentDNA
+```
+
+### 2. Start the Application
+
+For Windows, run:
+
+```bash
+run.bat
+```
+
+The startup script creates a Python virtual environment if required, installs the Flask dependencies and starts the backend application.
+
+Once the server is running, open:
+
+```text
+http://127.0.0.1:5000
+```
+
+Keep the terminal open while using the application.
+
+To stop the server, press `Ctrl + C`.
+
+**Important:** Do not open `index.html` directly in the browser. Run the Flask application so that the frontend can communicate with the backend API.
+
+### 3. Manual Installation
+
+If you prefer to start the backend manually:
+
+```bash
+py -3 -m venv .venv
+```
+
+Activate the virtual environment in PowerShell:
 
 ```powershell
-py -3 -m venv .venv
 .venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
 python -m pip install -r requirements.txt
+```
+
+Start the backend:
+
+```bash
 python -m backend.app
 ```
 
-## ESP32 firmware
+## ESP32 Firmware Setup
 
-The PlatformIO project is in `esp32/componentdna/`. Open that folder in VS Code with the PlatformIO extension, select the appropriate ESP32 Dev Module and upload the firmware. The default serial speed is **115200 baud**.
+The PlatformIO firmware project is available at:
 
-The standalone sketch `componentdna.ino` is also included for Arduino IDE use. Avoid running two serial readers against the same COM port simultaneously.
+```text
+esp32/componentdna/
+```
 
-The browser's **Connect ESP32** feature uses Web Serial and requires a supported browser. Select the correct component type in the Test Bench before initiating a test.
+1. Open the directory in Visual Studio Code.
+2. Install the PlatformIO IDE extension.
+3. Select the appropriate ESP32 development board.
+4. Connect the ESP32 through USB.
+5. Build and upload the firmware.
+6. Use the configured serial communication speed of **115200 baud**.
 
-## Optional Python serial bridge
+A standalone Arduino IDE sketch is also included:
 
-Install the optional serial dependency:
+```text
+componentdna.ino
+```
 
-```powershell
+Avoid running the browser serial connection and Python serial bridge simultaneously on the same COM port.
+
+## Optional Python Serial Bridge
+
+The project includes an optional Python serial bridge for communicating with the ESP32.
+
+Install the additional dependency:
+
+```bash
 python -m pip install -r requirements-serial.txt
 ```
 
-Then run (replace `COM7` with the ESP32 port shown in Device Manager):
+Run the serial reader:
 
-```powershell
+```bash
 python serial_reader.py --port COM7 --type Resistor
 ```
 
-Supported component types are `Resistor`, `Diode` and `Capacitor`.
+Replace `COM7` with the actual ESP32 port shown in Windows Device Manager.
 
-## API quick checks
+Supported component types:
 
-With the Flask server running, visit:
+- Resistor
+- Diode
+- Capacitor
 
-- `http://127.0.0.1:5000/api/health`
-- `http://127.0.0.1:5000/api/records`
-- `http://127.0.0.1:5000/api/dashboard`
+## Backend API
 
-## Measurement limitations and safety
+The Flask backend exposes REST API endpoints for application communication.
 
-- The current firmware uses configured reference assumptions for a **15 kΩ resistor**, a **10 µF capacitor** and a silicon-diode reference window. Update nominal values and tolerance settings to match the actual component and fixture before interpreting results.
-- Capacitance is measured, but **ESR is not measured**. Capacitor results should be treated as requiring review/retest until ESR is checked using an appropriate LCR meter.
-- Diode forward voltage is measured, but **reverse blocking is not tested**. The diode result is a preliminary screen, not a complete diode qualification.
-- Validate the physical resistor/charge paths, component pinout, current limits and wiring before relying on readings.
-- Calibrate measurements against suitable reference instruments and document the test conditions. Software compilation alone does not validate measurement accuracy.
-- Use current-limited, low-voltage test supplies and appropriate protection. Do not connect the prototype directly to mains or other hazardous electrical sources.
+| Endpoint | Purpose |
+|---|---|
+| `/api/health` | Check backend availability |
+| `/api/records` | Access component and test records |
+| `/api/dashboard` | Retrieve dashboard information |
+| `/api/hardware/measurement` | Hardware measurement submission route, where supported by the backend |
 
-## Database and privacy
+Example local API checks:
 
-The SQLite database is created automatically at `database/componentdna.db` on first launch. Local database files and backups are excluded from Git because they may contain personal or demonstration records. Each user starts with a fresh local database.
+```text
+http://127.0.0.1:5000/api/health
+http://127.0.0.1:5000/api/records
+http://127.0.0.1:5000/api/dashboard
+```
 
-## Current scope
+## Measurement Limitations & Safety
 
-ComponentDNA is an educational prototype for component screening and inventory/test-history management. It is not a calibrated commercial tester, safety certification instrument or substitute for professional component qualification equipment.
+ComponentDNA is an educational prototype for preliminary electronic component screening. Its results must not be treated as certified component qualification.
 
-## Contributors
+The following limitations are important:
 
-Project by **Ashvind B. S.** and collaborators. Add/confirm contributor names and roles before publishing a public project announcement.
+- **Resistors:** The firmware uses a configured 15 kΩ reference assumption. Verify the actual circuit and calibration before interpreting measurements.
+- **Capacitors:** The configured reference is 10 µF. Capacitance is measured, but equivalent series resistance (ESR) is not measured.
+- **Diodes:** Forward voltage is measured, but reverse-blocking behaviour is not tested.
+- **Calibration:** Measurement accuracy depends on the actual circuit, component tolerances, reference values, wiring and calibration.
+- **Hardware validation:** Software compilation and successful data communication do not independently establish measurement accuracy.
+
+Capacitor results should receive further review using an appropriate LCR meter. Diode results are preliminary forward-voltage screening only.
+
+Use suitable current-limited, low-voltage test supplies and protective measures. Never connect this prototype directly to mains voltage or other hazardous electrical sources.
+
+## Database & Data Management
+
+ComponentDNA uses SQLite for local data persistence.
+
+The database is automatically initialized when the backend starts:
+
+```text
+database/componentdna.db
+```
+
+The database stores component information and test-history records.
+
+Local database files and backups are excluded from Git to avoid publishing personal or demonstration data. Each local installation creates its own database.
+
+## Hackathon Participation
+
+ComponentDNA's project idea was presented during the **CircuitX 16-Hour Hackathon Grand Finale**, held on **19–20 December 2026** at BMSITM.
+
+The event was organized by IEEE CASS, BMSITM and IEEE PES, BMSITM.
+
+**Recognition:** Certificate of Participation.
+
+[View Participation Certificate (PDF)](docs/CircuitX26-Participation-Certificate-B-S-Ashvind.pdf)
+
+## Future Development
+
+Potential improvements and extensions include:
+
+- Improved measurement calibration and reference validation.
+- Additional component-testing capabilities.
+- More robust hardware protection and test-fixture design.
+- Enhanced measurement visualization and reporting.
+- Improved hardware-to-dashboard integration.
+- Expanded component traceability and test analytics.
+
+## Project Scope
+
+ComponentDNA demonstrates an integrated approach to embedded measurement, web application development and digital component-record management.
+
+It is intended as an educational engineering prototype and a foundation for further development. It is not a calibrated commercial tester, safety certification instrument or substitute for professional electronic component qualification equipment.
+
+## Author
+
+**Ashvind B. S.**
+
+Electrical & Electronics Engineering  
+BMS Institute of Technology and Management, Bengaluru
+
+- GitHub: [@Ashvind-BS](https://github.com/Ashvind-BS)
+- LinkedIn: [Ashvind B. S.](https://www.linkedin.com/in/ashvind2006/)
+
+---
+
+<p align="center">
+  <strong>ComponentDNA — Measure. Identify. Record. Track.</strong>
+</p>
+
+<p align="center">
+  If you find this project interesting, consider giving the repository a ⭐
+</p>
